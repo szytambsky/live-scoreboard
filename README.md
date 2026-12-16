@@ -3,17 +3,18 @@
 A small Java library that keeps the scores of football matches while they are being played.
 You can start a match, update its score, finish it, and get a sorted summary of the matches in progress.
 
-> **Status:** planning is done, there is no code yet. Progress: [QA checklist](docs/QA-checklist.md).
+> **Status:** the build is set up, there is no production code yet. Progress: [QA checklist](docs/QA-checklist.md).
 
 ## Build and test
 
-Requires Java 25.
+Requires Java 25 or newer.
 
 ```bash
 ./mvnw verify
 ```
 
-**TODO:** the Maven Wrapper and CI arrive in roadmap step 0, so this command does not work yet.
+On the first run, the wrapper downloads the pinned Maven version, and Maven downloads the plugins and test dependencies.
+Later runs use the local cache. CI runs the same command on JDK 25.
 
 ## Usage
 

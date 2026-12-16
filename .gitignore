@@ -42,3 +42,4 @@ build/
 ### Claude Code ###
 .claude/
 .agents/
+CLAUDE.md

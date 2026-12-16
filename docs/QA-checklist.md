@@ -4,7 +4,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
 
 ## Roadmap
 
-- [ ] **0. Bootstrap**: Maven Wrapper, `pom.xml`, CI on JDK 25 using GitHub Actions, one smoke test
+- [x] **0. Bootstrap**: Maven Wrapper, `pom.xml`, CI on JDK 25 using GitHub Actions, one smoke test
 - [ ] **1. Summary**
   - [ ] `should_return_empty_summary_when_no_match_started`
 - [ ] **2. Start a match**
