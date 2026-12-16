@@ -3,45 +3,21 @@
  ▝▝   ▝▝   ~/IdeaProjects/live-scoreboard
 
 
-❯ Prepare a ‘plan.md’ file for a simple library designed to handle live         
-  scoreboards for the Football World Cup.                                       
-  This file is intended to serve as the project’s master plan.                  
-                                                                                
-  The final project is to take the form of a simple Java package                
-  within a Maven project. The aim is to create a scoreboard library capable of  
-  handling multiple matches taking place simultaneously, for a company          
-  specialising in sports data.                                                  
-                                                                                
-  Required core functional operations are:                                      
-  1. Start a new match                                                          
-  2. Update the score                                                           
-  3. Finish a match                                                             
-  4. Get a summary of matches in progress                                       
-     Return the matches in progress ordered by:                                 
-     • Total score (descending)                                                 
-     • If tied → most recently started match first                              
-                                                                                
-  Example Scenario                                                              
-  If the following matches are started in the specified order and updated with  
-  these scores:                                                                 
-  • Mexico 0 – Canada 5                                                         
-  • Spain 10 – Brazil 2                                                         
-  • Germany 2 – France 2                                                        
-  • Uruguay 6 – Italy 6                                                         
-  • Argentina 3 – Australia 1                                                   
-  Expected summary ordering:                                                    
-  • Uruguay 6 – Italy 6                                                         
-  • Spain 10 – Brazil 2                                                         
-  • Mexico 0 – Canada 5                                                         
-  • Argentina 3 – Australia 1                                                   
-  • Germany 2 – France 2                                                        
-                                                                                
-  Please also include a section there dedicated to outstanding issues and       
-  decisions that we will address as the project grows.                          
-  Add the following to the decisions straight away:                             
-  Java 25 LTS and Maven with a wrapper.                                         
-  Develop the project strictly in accordance with the TDD methodology (Red,     
-  Green, Refactor).                                                             
+❯ [paraphrased] Draft a 'plan.md' that will act as the master plan for a small
+  Java library, built with Maven, that keeps live World Cup football scores.
+  It has to cope with several matches being played at the same time.
+
+  The plan has to cover four operations: starting a match, changing its score,
+  finishing it, and listing the matches still being played. The list puts the
+  highest combined score first; when totals are equal, the match that started
+  later comes first.
+
+  Use the five-match example from the brief, with its expected order, as the
+  example scenario.
+
+  Add a section for open issues and decisions to settle as the project grows.
+  Record these decisions now: Java 25 LTS, Maven with a wrapper, and strict TDD
+  (Red, Green, Refactor).
 
 ⏺ I'll look at what's already in the repo before planning.
 
