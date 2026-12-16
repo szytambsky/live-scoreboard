@@ -7,7 +7,7 @@ You can start a match, update its score, finish it, and get a sorted summary of 
 
 ## Build and test
 
-Requires Java 25.
+Requires Java 25 or newer.
 
 ```bash
 ./mvnw verify

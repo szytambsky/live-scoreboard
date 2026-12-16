@@ -105,7 +105,7 @@ live-scoreboard/
 ├── .mvn/wrapper/
 ├── docs/
 │   ├── plan.md
-│   └── QA-checklist.md   (to be created)
+│   └── QA-checklist.md
 └── src/
     ├── main/java
     ├── main/resources
@@ -193,7 +193,7 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
 
 ## 7. Companion documents
 
-- `docs/QA-checklist.md` (to be created): tracks progress and acceptance checks.
+- `docs/QA-checklist.md`: tracks progress and acceptance checks.
 - `README.md` (updated as we go): Assumptions, Reasoning, Trade-offs made. It documents the decisions that affect
   behaviour and the API; process and build decisions stay in this plan.
 - `AI.md`: brief summary of how AI was used, prompt history, artefacts that guided the implementation.
