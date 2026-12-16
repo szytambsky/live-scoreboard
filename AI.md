@@ -1,6 +1,6 @@
 # How I used AI
 
-- **Claude Code (agent)** drafted the documents. I reviewed each draft and sent it back until it was right.
+- **Claude Code (agent)** drafted the documents and the build setup. I reviewed each draft and sent it back until it was right.
 - I used Claude (chat) to review the agent's plans and to refine my prompts: more precise wording, no repetition, same meaning.
 - Every decision was mine.
 
@@ -33,6 +33,13 @@
 - **Key prompt:** "No guessing: write TODO where information is missing."
 - **Result:** [README.md](README.md) and this file.
 - **My changes:** I approved the outline first, wrote the reasons for D11, D14 and D16, and replaced synchronised methods with one private lock (D14).
+
+### 5. Bootstrap
+
+- **Goal:** a working build and CI before the first TDD step.
+- **Key prompt:** "Show me the source of the checksum."
+- **Result:** Maven Wrapper, [pom.xml](pom.xml), [CI workflow](.github/workflows/ci.yml) and one smoke test.
+- **My changes:** I chose a simpler smoke test, asked for a pinned Maven checksum and verified it myself, and tested the build locally before any build file was committed.
 
 ### Without an export
 
