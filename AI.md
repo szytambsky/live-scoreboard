@@ -1,0 +1,56 @@
+# How I used AI
+
+- **Claude Code (agent)** drafted the documents. I reviewed each draft and sent it back until it was right.
+- I used Claude (chat) to review the agent's plans and to refine my prompts: more precise wording, no repetition, same meaning.
+- Every decision was mine.
+
+## Prompt history
+
+### 1. Plan ([export](docs/ai/session-01-plan.md))
+
+- **Goal:** a master plan before any code.
+- **Key prompt:** "If you think something is missing, list it in your response under 'Suggestions'; do not add it to the plan."
+- **Result:** [docs/plan.md](docs/plan.md), with D1–D23 decided and only O15 open.
+- **My changes:** five rounds of review before I approved it.
+
+### 2. QA checklist ([export](docs/ai/session-02-checklist.md))
+
+- **Goal:** track progress against the plan.
+- **Key prompt:** "Make each test name a checkbox under its step, so progress is tracked per Green commit."
+- **Result:** [docs/QA-checklist.md](docs/QA-checklist.md).
+- **My changes:** removed items that repeated the Definition of Done.
+
+### 3. PR template and merge settings ([export](docs/ai/session-03-pr-and-gh.md))
+
+- **Goal:** one convention for every pull request.
+- **Key prompt:** "Dont push anything to main, always ask me before."
+- **Result:** the template, a note under D7, and the first pull request.
+- **My changes:** I wrote the template and turned off squash merging myself.
+
+### Without an export
+
+- **Privacy audit:** a read-only check of the files and git history; it found no secrets.
+- **Secrets check:** a local commit hook that blocks tokens, private keys, emails and local paths.
+- **Hook fix:** made the hook script executable and masked local paths in export 3.
+- **README.md and AI.md:** written from the sessions and the plan, after I approved an outline.
+
+## Corrections
+
+Where I overrode the AI:
+
+| AI proposed | I decided |
+|-------------|-----------|
+| Its own choices marked as "Decided" | Only my decisions count as decided; D4 and D5 stayed proposals until I accepted them |
+| JUnit 5 | JUnit 6 (D6) |
+| Single-threaded board | Thread-safe board (D14) |
+| Standard exceptions, names kept as typed | Two custom exceptions for state conflicts, names stripped (D11) |
+| Validation tests as one late step | Validation tests next to the operation they cover |
+| Wrapper version tied to the Enforcer minimum | The two are set separately (D18) |
+| Pushing `main` after a commit | No push to `main` without asking me |
+
+## Artefacts
+
+- [Plan](docs/plan.md): requirements, decisions, TDD roadmap
+- [QA checklist](docs/QA-checklist.md): progress and acceptance checks
+- [PR template](.github/pull_request_template.md)
+- Merge settings: merge commits on, squash merging off (D7)
