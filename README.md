@@ -48,8 +48,9 @@ D-numbers refer to the [plan](docs/plan.md#3-decisions).
   - Null or blank names, or the same team on both sides, throw `IllegalArgumentException`.
   - Cost: `"Spain"` and `"spain"` are different teams.
   - Rejected: case-insensitive matching.
-- **One lock for the whole board (D14).** All public methods are `synchronized`: simple and correct at this scale.
-  - Rejected: `ConcurrentHashMap`. Checking "is this team playing?" and adding the match must be one step.
+- **Thread-safe with one lock (D14).** `InMemoryScoreBoard` is thread-safe: every operation runs under one private lock, so checking whether a team is playing and adding the match happen as one step. Simple and correct at this scale.
+  - Rejected: `synchronized` methods, because callers could lock the board from outside.
+  - Rejected: `ConcurrentHashMap`, because it cannot make the check and the add one step.
 - **The summary is sorted on every read (D16).** With a handful of matches, O(n log n) is negligible.
   - Rejected: a sorted structure such as `TreeSet`. It breaks when the score of a match already inside it changes.
 

@@ -27,12 +27,18 @@
 - **Result:** the template, a note under D7, and the first pull request.
 - **My changes:** I wrote the template and turned off squash merging myself.
 
+### 4. README and AI.md
+
+- **Goal:** give reviewers the essence on one page each.
+- **Key prompt:** "No guessing: write TODO where information is missing."
+- **Result:** [README.md](README.md) and this file.
+- **My changes:** I approved the outline first, wrote the reasons for D11, D14 and D16, and replaced synchronised methods with one private lock (D14).
+
 ### Without an export
 
 - **Privacy audit:** a read-only check of the files and git history; it found no secrets.
 - **Secrets check:** a local commit hook that blocks tokens, private keys, emails and local paths.
 - **Hook fix:** made the hook script executable and masked local paths in export 3.
-- **README.md and AI.md:** written from the sessions and the plan, after I approved an outline.
 
 ## Corrections
 
