@@ -1,51 +1,58 @@
 # How I used AI
 
+## Usage
+
+### Summary
+
 - **Claude Code (agent)** drafted the documents and the build setup. I reviewed each draft and sent it back until it was right.
 - I used Claude (chat) to review the agent's plans and to refine my prompts: more precise wording, no repetition, same meaning.
 - Every decision was mine.
 
-## Prompt history
+### Prompt history
 
-### 1. Plan ([export](docs/ai/session-01-plan.md))
+**Context given to the agent:** the plan as the source of truth, plus my working rules: I make every decision, strict TDD, no commit or push without my approval.
+
+#### 1. Plan ([export](docs/ai/session-01-plan.md))
 
 - **Goal:** a master plan before any code.
 - **Key prompt:** "If you think something is missing, list it in your response under 'Suggestions'; do not add it to the plan."
 - **Result:** [docs/plan.md](docs/plan.md), with D1–D23 decided and only O15 open.
 - **My changes:** five rounds of review before I approved it.
 
-### 2. QA checklist ([export](docs/ai/session-02-checklist.md))
+#### 2. QA checklist ([export](docs/ai/session-02-checklist.md))
 
 - **Goal:** track progress against the plan.
 - **Key prompt:** "Make each test name a checkbox under its step, so progress is tracked per Green commit."
 - **Result:** [docs/QA-checklist.md](docs/QA-checklist.md).
 - **My changes:** removed items that repeated the Definition of Done.
 
-### 3. PR template and merge settings ([export](docs/ai/session-03-pr-and-gh.md))
+#### 3. PR template and merge settings ([export](docs/ai/session-03-pr-and-gh.md))
 
 - **Goal:** one convention for every pull request.
 - **Key prompt:** "Dont push anything to main, always ask me before."
 - **Result:** the template, a note under D7, and the first pull request.
 - **My changes:** I wrote the template and turned off squash merging myself.
 
-### 4. README and AI.md
-
-- **Goal:** give reviewers the essence on one page each.
-- **Key prompt:** "No guessing: write TODO where information is missing."
-- **Result:** [README.md](README.md) and this file.
-- **My changes:** I approved the outline first, wrote the reasons for D11, D14 and D16, and replaced synchronised methods with one private lock (D14).
-
-### 5. Bootstrap
+#### 4. Bootstrap ([export](docs/ai/session-04-bootstrap.md))
 
 - **Goal:** a working build and CI before the first TDD step.
 - **Key prompt:** "Show me the source of the checksum."
 - **Result:** Maven Wrapper, [pom.xml](pom.xml), [CI workflow](.github/workflows/ci.yml) and one smoke test.
 - **My changes:** I chose a simpler smoke test, asked for a pinned Maven checksum and verified it myself, and tested the build locally before any build file was committed.
 
-### Without an export
+#### Without an export
 
+- **README and AI.md:** one page each, with TODO instead of guesses. I approved the outline first, wrote the reasons for D11, D14 and D16, and replaced synchronised methods with one private lock (D14).
 - **Privacy audit:** a read-only check of the files and git history; it found no secrets.
 - **Secrets check:** a local commit hook that blocks tokens, private keys, emails and local paths.
 - **Hook fix:** made the hook script executable and masked local paths in export 3.
+
+### Artefacts that guided the implementation
+
+- [Plan](docs/plan.md): requirements, decisions, TDD roadmap
+- [QA checklist](docs/QA-checklist.md): progress and acceptance checks
+- [PR template](.github/pull_request_template.md)
+- Merge settings: merge commits on, squash merging off (D7)
 
 ## Corrections
 
@@ -61,10 +68,3 @@ Where I overrode the AI:
 | Wrapper version tied to the Enforcer minimum | The two are set separately (D18) |
 | Pushing `main` after a commit | No push to `main` without asking me |
 | Smoke test that checks the Java version | A plain smoke test, `should_run_tests_when_build_starts` |
-
-## Artefacts
-
-- [Plan](docs/plan.md): requirements, decisions, TDD roadmap
-- [QA checklist](docs/QA-checklist.md): progress and acceptance checks
-- [PR template](.github/pull_request_template.md)
-- Merge settings: merge commits on, squash merging off (D7)
