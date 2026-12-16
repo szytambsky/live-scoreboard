@@ -64,7 +64,7 @@ All entries are Decided (Owner: me).
 | D4 | Start order comes from a monotonic sequence counter, not the clock. Rationale: two starts in the same millisecond would give a random order and unstable tests. Alternative: injectable `Clock`/`Instant`. To be included in "Trade-offs made" in `README.md`. |
 | D5 | Summary returns an immutable snapshot. Rationale: the caller cannot corrupt the board's state, and later changes do not affect a list already returned. Alternative: a live view or a defensive copy of mutable objects. |
 | D6 | Test stack: JUnit 6 + AssertJ, run by Maven Surefire. |
-| D7 | Changes reach `main` via pull requests, no squash merges (see D2). |
+| D7 | Changes reach `main` via pull requests, no squash merges (see D2). As of 2026-12-16, the squash ban is enforced in the GitHub repository settings: merge commits are enabled and squash merging is disabled (`gh repo edit --enable-merge-commit --enable-squash-merge=false`). |
 | D8 (from O10) | Build independent of the local machine: `maven.compiler.release=25` instead of source/target; Maven Enforcer requiring Java 25+ and a minimum Maven version; plugin and library versions kept in `<properties>`; CI build on JDK 25; no toolchains. |
 | D9 (from O2) | Starting a match is rejected if either team is already in a match in progress. Covers duplicate matches. |
 | D10 (from O3) | A match is identified by the ordered pair (home, away); a swapped order is a different match. |
