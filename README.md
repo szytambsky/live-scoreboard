@@ -1,0 +1,63 @@
+# Live Football World Cup Scoreboard
+
+A small Java library that keeps the scores of football matches while they are being played.
+You can start a match, update its score, finish it, and get a sorted summary of the matches in progress.
+
+> **Status:** planning is done, there is no code yet. Progress: [QA checklist](docs/QA-checklist.md).
+
+## Build and test
+
+Requires Java 25.
+
+```bash
+./mvnw verify
+```
+
+**TODO:** the Maven Wrapper and CI arrive in roadmap step 0, so this command does not work yet.
+
+## Usage
+
+**TODO**
+
+## Assumptions
+
+Out of scope: persistence, network/API, UI, real-time feeds, player or event data.
+
+## Reasoning
+
+D-numbers refer to the [plan](docs/plan.md#3-decisions).
+
+| ID | Decision | Why | Rejected |
+|----|----------|-----|----------|
+| D5 | The summary is an immutable snapshot | Callers cannot corrupt the board, and later changes do not affect a list already returned | Live view; defensive copy of mutable objects |
+| D9 | A start fails if either team is already playing | A team cannot play two matches at once; this also blocks duplicate matches | Blocking only the identical pair; allowing it |
+| D10 | A match is the ordered pair (home, away); a swapped order is a different match | Same as the brief's example | Unordered pair; generated ID |
+| D12 | A score can go down, but never below zero | VAR can cancel a goal | Forbidding decreases |
+| D13 | An unknown match throws `MatchNotFoundException` | No silent errors | Ignoring it; returning a boolean or `Optional` |
+| D15 | Updating to the same score changes nothing | Updates are idempotent | Throwing an error |
+| D16 | `Match` is a record; a score change creates a new object | Immutable, with `equals`/`hashCode` for free | – |
+| D16 | One interface, one in-memory implementation | The contract is separate from the storage, so the fifth operation or another implementation is easy to add | A single class without an interface |
+| D21 | Rematches are allowed | A finished match leaves the board; the new one gets a new start number | Forbidding them |
+
+## Trade-offs made
+
+- **Counter instead of a clock (D4, D17).** Two starts in the same millisecond still have a clear order, and tests stay stable.
+  - Cost: no start time is stored.
+  - Rejected: an injectable `Clock`.
+- **Names are stripped but case-sensitive (D11).** `" Spain"` and `"Spain"` cannot become two teams by accident, and the keys stay simple.
+  - Null or blank names, or the same team on both sides, throw `IllegalArgumentException`.
+  - Cost: `"Spain"` and `"spain"` are different teams.
+  - Rejected: case-insensitive matching.
+- **One lock for the whole board (D14).** All public methods are `synchronized`: simple and correct at this scale.
+  - Rejected: `ConcurrentHashMap`. Checking "is this team playing?" and adding the match must be one step.
+- **The summary is sorted on every read (D16).** With a handful of matches, O(n log n) is negligible.
+  - Rejected: a sorted structure such as `TreeSet`. It breaks when the score of a match already inside it changes.
+
+## Additional operation
+
+**TODO:** not chosen yet (O15 is open).
+
+## More
+
+- [Plan](docs/plan.md): all decisions, including process and build
+- [AI.md](AI.md): how AI was used
