@@ -1,0 +1,63 @@
+# QA checklist
+
+Tracks progress and acceptance checks for `docs/plan.md`.
+
+## Roadmap
+
+- [ ] **0. Bootstrap**: Maven Wrapper, `pom.xml`, CI on JDK 25 using GitHub Actions, one smoke test
+- [ ] **1. Summary**
+  - [ ] `should_return_empty_summary_when_no_match_started`
+- [ ] **2. Start a match**
+  - [ ] `should_list_match_at_0_0_when_match_started`
+  - [ ] `should_strip_whitespace_when_team_name_is_padded`
+  - [ ] `should_treat_teams_as_different_when_name_case_differs`
+  - [ ] `should_throw_illegal_argument_when_starting_with_null_team_name`
+  - [ ] `should_throw_illegal_argument_when_starting_with_blank_team_name`
+  - [ ] `should_throw_illegal_argument_when_starting_with_same_team_on_both_sides`
+  - [ ] `should_throw_team_already_playing_when_either_team_is_in_progress`
+  - [ ] `should_format_match_like_brief_when_converted_to_string`
+- [ ] **3. Update the score**
+  - [ ] `should_show_new_score_when_score_updated`
+  - [ ] `should_throw_illegal_argument_when_score_is_negative`
+  - [ ] `should_throw_illegal_argument_when_updating_with_null_team_name`
+  - [ ] `should_throw_illegal_argument_when_updating_with_blank_team_name`
+  - [ ] `should_throw_illegal_argument_when_updating_with_same_team_on_both_sides`
+  - [ ] `should_accept_update_when_score_decreases`
+  - [ ] `should_leave_match_unchanged_when_score_is_the_same`
+  - [ ] `should_throw_match_not_found_when_updating_unknown_match`
+  - [ ] `should_throw_match_not_found_when_team_order_is_swapped`
+- [ ] **4. Finish a match**
+  - [ ] `should_remove_match_when_finished`
+  - [ ] `should_throw_illegal_argument_when_finishing_with_null_team_name`
+  - [ ] `should_throw_illegal_argument_when_finishing_with_blank_team_name`
+  - [ ] `should_throw_illegal_argument_when_finishing_with_same_team_on_both_sides`
+  - [ ] `should_throw_match_not_found_when_finishing_unknown_match`
+  - [ ] `should_allow_rematch_when_previous_match_finished`
+- [ ] **5. Ordering by total score**
+  - [ ] `should_order_by_total_score_when_totals_differ`
+- [ ] **6. Tie-break**
+  - [ ] `should_put_latest_started_first_when_totals_equal`
+  - [ ] `should_rank_rematch_as_latest_when_totals_equal`
+- [ ] **7. Acceptance**: the five-match scenario from section 2 of the plan
+- [ ] **8. Snapshot immutability**
+  - [ ] `should_throw_when_caller_modifies_summary`
+  - [ ] `should_keep_returned_summary_unchanged_when_board_changes_later`
+- [ ] **9. Concurrency**
+  - [ ] `should_keep_all_updates_consistent_when_called_from_many_threads`
+- [ ] **10. Fifth operation (placeholder)**: O15 is open, no tests until it is decided
+- [ ] **11. Refactor pass**: update `README.md`, `AI.md` and `docs/QA-checklist.md`
+
+## Definition of Done
+
+- [ ] `./mvnw verify` is green
+- [ ] JaCoCo thresholds from D3 are met
+- [ ] The acceptance scenario passes
+- [ ] `README.md` has Assumptions, Reasoning and Trade-offs made; `AI.md` is complete
+- [ ] The fifth operation is in its own `feat` commit
+- [ ] No TODOs remain
+
+## Before submission
+
+- [ ] All Definition of Done items are checked
+- [ ] CI is green on `main`
+- [ ] Licence and repository visibility confirmed with the recruiter
