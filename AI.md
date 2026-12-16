@@ -53,6 +53,7 @@ Where I overrode the AI:
 | Validation tests as one late step | Validation tests next to the operation they cover |
 | Wrapper version tied to the Enforcer minimum | The two are set separately (D18) |
 | Pushing `main` after a commit | No push to `main` without asking me |
+| Smoke test that checks the Java version | A plain smoke test, `should_run_tests_when_build_starts` |
 
 ## Artefacts
 

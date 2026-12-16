@@ -60,7 +60,7 @@ All entries are Decided (Owner: me).
 |----|----------|
 | D1 | Java 25 LTS + Maven Wrapper. |
 | D2 | TDD (Red, Green, Refactor). Commit per Green (test + implementation together) and per Refactor; never per Red, so `main` always builds. Trade-off: Red steps are not visible in history, and the history only stays meaningful if squash merges are avoided (see D7). The fifth operation lands as one `feat` commit (tests + implementation together, one Green), on its own branch and pull request; any refactor is a separate commit. |
-| D3 | No runtime dependencies; test-only JUnit 6 + AssertJ. JaCoCo coverage: 80% for the entire project, 90% for the core classes `InMemoryScoreBoard` and `Match`. |
+| D3 | No runtime dependencies; test-only JUnit 6 + AssertJ. JaCoCo coverage: 80% for the entire project, 90% for the core classes `InMemoryScoreBoard` and `Match`. Both thresholds apply to the LINE and the BRANCH counter. |
 | D4 | Start order comes from a monotonic sequence counter, not the clock. Rationale: two starts in the same millisecond would give a random order and unstable tests. Alternative: injectable `Clock`/`Instant`. To be included in "Trade-offs made" in `README.md`. |
 | D5 | Summary returns an immutable snapshot. Rationale: the caller cannot corrupt the board's state, and later changes do not affect a list already returned. Alternative: a live view or a defensive copy of mutable objects. |
 | D6 | Test stack: JUnit 6 + AssertJ, run by Maven Surefire. |
@@ -75,7 +75,7 @@ All entries are Decided (Owner: me).
 | D15 (from O16) | Updating a match with the same score is a no-op; the update is idempotent. |
 | D16 (from O17) | One interface plus one in-memory implementation. Rationale: the contract is separate from the storage, so the fifth operation or another implementation is easy to add. Alternative: a single class without an interface. `Match` is a record: immutable, with `equals`/`hashCode` for free; changing the score creates a new object. Operations return this immutable `Match` snapshot. The summary is an unmodifiable list of matches, sorted on read. Rationale: with a handful of matches, O(n log n) is negligible. Alternative: a sorted structure such as `TreeSet`, which breaks when the score of a match already inside it changes. `toString()` uses an en dash, e.g. `Uruguay 6 – Italy 6`. The separator is defined once as a constant, so tests and code cannot mix it up with a hyphen. |
 | D17 (from O8) | Sequence counter only, no `Clock` injection. Start time is not part of the requirements (see D4). |
-| D18 (from O11) | `only-script` wrapper pinned to a current Maven version. The Enforcer sets the minimum separately (D8). |
+| D18 (from O11) | `only-script` wrapper pinned to a current Maven version, 3.10.3 for now. The Enforcer sets the minimum separately (D8), which stays at 3.9. |
 | D19 (from O12) | No formatter or linter for now; `.editorconfig` covers the basics. |
 | D20 (from O13) | Plain JAR only, no sources or Javadoc jars. |
 | D21 (from O14) | Rematches are allowed after a match has finished. A finished match leaves the board; the new one gets a new start number. |
@@ -87,9 +87,9 @@ API shape (D11, D16, D22):
 
 ```java
 public interface ScoreBoard { Match startMatch(String home, String away); /* ... */ }
-public final class InMemoryScoreBoard implements ScoreBoard { ... }
-public class MatchNotFoundException extends IllegalStateException { ... }
-public class TeamAlreadyPlayingException extends IllegalStateException { ... }
+public final class InMemoryScoreBoard implements ScoreBoard { /* ... */ }
+public class MatchNotFoundException extends IllegalStateException { /* ... */ }
+public class TeamAlreadyPlayingException extends IllegalStateException { /* ... */ }
 ```
 
 ## 4. Project structure
@@ -121,7 +121,7 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
 - `pom.xml` (D3, D6, D8, D20): JUnit 6, AssertJ, Surefire, JaCoCo thresholds, release 25, versions in `<properties>`,
   Enforcer with Java 25+ and minimum Maven version 3.9. Plain JAR only.
 - CI on JDK 25, using GitHub Actions.
-- One smoke test to prove the pipeline.
+- One smoke test to prove the pipeline: `should_run_tests_when_build_starts`.
 
 **1. Summary**
 - `should_return_empty_summary_when_no_match_started`
