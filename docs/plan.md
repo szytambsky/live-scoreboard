@@ -1,0 +1,203 @@
+# Live Football World Cup Scoreboard: master plan
+
+This file records what the brief requires, what has been decided and what is still open.
+Progress is tracked in `docs/QA-checklist.md`.
+
+Status labels:
+- **Decided (Owner: me)**: D1–D23 and the test naming convention.
+- **Proposed by Agent AI**: currently none.
+- **Open**: O15.
+
+## 1. Goal & scope
+
+**Required by the brief**
+- A simple Java library for live Football World Cup scoreboards, packaged as a Maven project.
+- Four core operations: start a match, update the score, finish a match, get a summary of matches in progress.
+- Multiple simultaneous matches.
+- A fifth operation (O15, deferred), which must be introduced in its own distinct commit and explained in `README.md`.
+- Deliverables `README.md` and `AI.md`.
+
+**Assumptions (not decisions)**
+- Out of scope: persistence, network/API, UI, real-time feeds, player or event data.
+
+Focus for now: the four core operations.
+
+## 2. Functional requirements
+
+| Operation | Contract | Decisions |
+|-----------|----------|-----------|
+| Start a match | Adds a match at 0-0 and returns its snapshot. Rejected if either team is already in a match in progress. | D9, D10, D11, D16, D21 |
+| Update the score | Sets the home and away scores of a match in progress and returns its snapshot. A score may decrease. The same score is a no-op. | D10, D11, D12, D13, D15, D16 |
+| Finish a match | Removes a match in progress from the board and returns its snapshot. | D10, D11, D13, D16 |
+| Get a summary | Returns an unmodifiable list of the matches in progress, in the order below. | D4, D5, D16 |
+
+**Summary ordering**
+1. Total score, descending.
+2. If tied, the most recently started match first.
+
+**Acceptance scenario**
+
+| Start order | Match | Total | Expected position |
+|-------------|-------|-------|-------------------|
+| 1 | Mexico 0 – Canada 5 | 5 | 3 |
+| 2 | Spain 10 – Brazil 2 | 12 | 2 |
+| 3 | Germany 2 – France 2 | 4 | 5 |
+| 4 | Uruguay 6 – Italy 6 | 12 | 1 |
+| 5 | Argentina 3 – Australia 1 | 4 | 4 |
+
+Expected summary:
+1. Uruguay 6 – Italy 6
+2. Spain 10 – Brazil 2
+3. Mexico 0 – Canada 5
+4. Argentina 3 – Australia 1
+5. Germany 2 – France 2
+
+## 3. Decisions
+
+All entries are Decided (Owner: me).
+
+| ID | Decision |
+|----|----------|
+| D1 | Java 25 LTS + Maven Wrapper. |
+| D2 | TDD (Red, Green, Refactor). Commit per Green (test + implementation together) and per Refactor; never per Red, so `main` always builds. Trade-off: Red steps are not visible in history, and the history only stays meaningful if squash merges are avoided (see D7). The fifth operation lands as one `feat` commit (tests + implementation together, one Green), on its own branch and pull request; any refactor is a separate commit. |
+| D3 | No runtime dependencies; test-only JUnit 6 + AssertJ. JaCoCo coverage: 80% for the entire project, 90% for the core classes `InMemoryScoreBoard` and `Match`. |
+| D4 | Start order comes from a monotonic sequence counter, not the clock. Rationale: two starts in the same millisecond would give a random order and unstable tests. Alternative: injectable `Clock`/`Instant`. To be included in "Trade-offs made" in `README.md`. |
+| D5 | Summary returns an immutable snapshot. Rationale: the caller cannot corrupt the board's state, and later changes do not affect a list already returned. Alternative: a live view or a defensive copy of mutable objects. |
+| D6 | Test stack: JUnit 6 + AssertJ, run by Maven Surefire. |
+| D7 | Changes reach `main` via pull requests, no squash merges (see D2). |
+| D8 (from O10) | Build independent of the local machine: `maven.compiler.release=25` instead of source/target; Maven Enforcer requiring Java 25+ and a minimum Maven version; plugin and library versions kept in `<properties>`; CI build on JDK 25; no toolchains. |
+| D9 (from O2) | Starting a match is rejected if either team is already in a match in progress. Covers duplicate matches. |
+| D10 (from O3) | A match is identified by the ordered pair (home, away); a swapped order is a different match. |
+| D11 (from O4) | Team names are stripped of leading and trailing whitespace and compared case-sensitively. Because names are case-sensitive, "Spain" and "spain" are different teams; this will be noted in "Trade-offs made" in `README.md`. Null or blank team names and the same team on both sides throw `IllegalArgumentException`. State conflicts use two custom exceptions: `MatchNotFoundException` and `TeamAlreadyPlayingException`. |
+| D12 (from O5) | Negative scores throw `IllegalArgumentException`. A score may decrease, e.g. from 3:2 to 2:2 after VAR. |
+| D13 (from O6) | An operation on an unknown match throws `MatchNotFoundException`, to avoid silent errors. |
+| D14 (from O7) | The scoreboard is thread-safe through synchronised methods. |
+| D15 (from O16) | Updating a match with the same score is a no-op; the update is idempotent. |
+| D16 (from O17) | One interface plus one in-memory implementation. Operations return an immutable `Match` snapshot. The summary is an unmodifiable list of matches, sorted on read. `toString()` uses an en dash, e.g. `Uruguay 6 – Italy 6`. The separator is defined once as a constant, so tests and code cannot mix it up with a hyphen. |
+| D17 (from O8) | Sequence counter only, no `Clock` injection. Start time is not part of the requirements (see D4). |
+| D18 (from O11) | `only-script` wrapper pinned to a current Maven version. The Enforcer sets the minimum separately (D8). |
+| D19 (from O12) | No formatter or linter for now; `.editorconfig` covers the basics. |
+| D20 (from O13) | Plain JAR only, no sources or Javadoc jars. |
+| D21 (from O14) | Rematches are allowed after a match has finished. A finished match leaves the board; the new one gets a new start number. |
+| D22 (from O17) | Package `com.simplelibrary.scoreboard`. Types: `ScoreBoard`, `InMemoryScoreBoard`, `Match`, `MatchNotFoundException`, `TeamAlreadyPlayingException`. |
+| D23 (from O9) | Classpath only, no `module-info`; revisit if the library grows. |
+| — | Test naming convention: `should_X_when_Y`. |
+
+API shape (D11, D16, D22):
+
+```java
+public interface ScoreBoard { Match startMatch(String home, String away); /* ... */ }
+public final class InMemoryScoreBoard implements ScoreBoard { ... }
+public class MatchNotFoundException extends IllegalStateException { ... }
+public class TeamAlreadyPlayingException extends IllegalStateException { ... }
+```
+
+## 4. Project structure
+
+Maven directories only; the package and type names are in D22.
+
+```
+live-scoreboard/
+├── pom.xml
+├── README.md
+├── AI.md
+├── mvnw, mvnw.cmd
+├── .mvn/wrapper/
+├── docs/
+│   ├── plan.md
+│   └── QA-checklist.md   (to be created)
+└── src/
+    ├── main/java
+    ├── main/resources
+    └── test/java
+```
+
+## 5. TDD roadmap
+
+JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set out in D2.
+
+**0. Bootstrap**
+- Maven Wrapper (D18).
+- `pom.xml` (D3, D6, D8, D20): JUnit 6, AssertJ, Surefire, JaCoCo thresholds, release 25, versions in `<properties>`,
+  Enforcer with Java 25+ and minimum Maven version 3.9. Plain JAR only.
+- CI on JDK 25, using GitHub Actions.
+- One smoke test to prove the pipeline.
+
+**1. Summary**
+- `should_return_empty_summary_when_no_match_started`
+
+**2. Start a match**
+- `should_list_match_at_0_0_when_match_started`
+- `should_strip_whitespace_when_team_name_is_padded` (D11)
+- `should_treat_teams_as_different_when_name_case_differs` (D11)
+- `should_throw_illegal_argument_when_starting_with_null_team_name` (D11)
+- `should_throw_illegal_argument_when_starting_with_blank_team_name` (D11)
+- `should_throw_illegal_argument_when_starting_with_same_team_on_both_sides` (D11)
+- `should_throw_team_already_playing_when_either_team_is_in_progress` (D9)
+- `should_format_match_like_brief_when_converted_to_string` (D16)
+
+**3. Update the score**
+- `should_show_new_score_when_score_updated`
+- `should_throw_illegal_argument_when_score_is_negative` (D12)
+- `should_throw_illegal_argument_when_updating_with_null_team_name` (D11)
+- `should_throw_illegal_argument_when_updating_with_blank_team_name` (D11)
+- `should_throw_illegal_argument_when_updating_with_same_team_on_both_sides` (D11)
+- `should_accept_update_when_score_decreases` (D12)
+- `should_leave_match_unchanged_when_score_is_the_same` (D15)
+- `should_throw_match_not_found_when_updating_unknown_match` (D13)
+- `should_throw_match_not_found_when_team_order_is_swapped` (D10, D13)
+
+**4. Finish a match**
+- `should_remove_match_when_finished`
+- `should_throw_illegal_argument_when_finishing_with_null_team_name` (D11)
+- `should_throw_illegal_argument_when_finishing_with_blank_team_name` (D11)
+- `should_throw_illegal_argument_when_finishing_with_same_team_on_both_sides` (D11)
+- `should_throw_match_not_found_when_finishing_unknown_match` (D13)
+- `should_allow_rematch_when_previous_match_finished` (D21)
+
+**5. Ordering by total score**
+- `should_order_by_total_score_when_totals_differ`
+
+**6. Tie-break**
+- `should_put_latest_started_first_when_totals_equal` (D4)
+- `should_rank_rematch_as_latest_when_totals_equal` (D21)
+
+**7. Acceptance**
+- The five-match scenario from section 2.
+
+**8. Snapshot immutability**
+- `should_throw_when_caller_modifies_summary` (D5)
+- `should_keep_returned_summary_unchanged_when_board_changes_later` (D5)
+
+**9. Concurrency**
+- `should_keep_all_updates_consistent_when_called_from_many_threads` (D14)
+- Uses many threads and `@RepeatedTest`. Note: a race may not appear in the Red phase, so the test can pass by luck
+  before synchronisation is added.
+
+**10. Fifth operation (placeholder)**
+- O15: nothing decided, no tests until it is.
+- Lands as one `feat` commit (tests + implementation together, one Green), on its own branch and pull request.
+  Any refactor is a separate commit (D2).
+
+**11. Refactor pass**
+- Update `README.md`, `AI.md` and `docs/QA-checklist.md`.
+
+## 6. Definition of Done
+
+- `./mvnw verify` is green.
+- JaCoCo thresholds from D3 are met.
+- The acceptance scenario passes.
+- `README.md` has Assumptions, Reasoning and Trade-offs made; `AI.md` is complete.
+- The fifth operation is in its own `feat` commit.
+- No TODOs remain.
+
+## 7. Companion documents
+
+- `docs/QA-checklist.md` (to be created): tracks progress and acceptance checks.
+- `README.md` (updated as we go): Assumptions, Reasoning, Trade-offs made. It documents the decisions that affect
+  behaviour and the API; process and build decisions stay in this plan.
+- `AI.md`: brief summary of how AI was used, prompt history, artefacts that guided the implementation.
+
+## 8. Outstanding issues
+
+- **O15 Fifth operation** (Open). Deferred; placeholder in roadmap step 10.
