@@ -51,7 +51,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_keep_start_order_when_scores_are_updated_in_different_order`
 - [x] **7. Acceptance**: the five-match scenario from section 2 of the plan
   - [x] `should_order_summary_like_brief_when_five_matches_played`
-- [ ] **8. Snapshot immutability**: both tests moved to the end of step 2
+- [x] **8. Snapshot immutability**: both tests moved to the end of step 2
 - [ ] **9. Concurrency**
   - [ ] `should_keep_all_updates_consistent_when_called_from_many_threads`
 - [ ] **10. Fifth operation (placeholder)**: O15 is open, no tests until it is decided
