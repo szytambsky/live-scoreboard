@@ -280,4 +280,15 @@ class ScoreBoardTest {
             .isInstanceOf(MatchNotFoundException.class)
             .hasMessage("No match in progress with home team Canada and away team Mexico");
     }
+
+    @Test
+    void should_update_only_that_match_when_it_was_not_started_first() {
+        Match first = board.startMatch("Mexico", "Canada");
+        board.startMatch("Spain", "Brazil");
+
+        Match updated = board.updateScore("Spain", "Brazil", 10, 2);
+
+        assertThat(updated).isEqualTo(new Match("Spain", "Brazil", 10, 2));
+        assertThat(board.getSummary()).containsExactly(first, updated);
+    }
 }

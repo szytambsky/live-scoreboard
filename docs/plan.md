@@ -167,6 +167,7 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
 - `should_leave_match_unchanged_when_score_is_the_same` (D15)
 - `should_throw_match_not_found_when_updating_unknown_match` (D13)
 - `should_throw_match_not_found_when_team_order_is_swapped` (D10, D13)
+- `should_update_only_that_match_when_it_was_not_started_first` (D10)
 
 **4. Finish a match**
 - `should_remove_match_when_finished`

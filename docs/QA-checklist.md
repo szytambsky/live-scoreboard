@@ -32,6 +32,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_leave_match_unchanged_when_score_is_the_same`
   - [x] `should_throw_match_not_found_when_updating_unknown_match`
   - [x] `should_throw_match_not_found_when_team_order_is_swapped`
+  - [x] `should_update_only_that_match_when_it_was_not_started_first`
 - [ ] **4. Finish a match**
   - [ ] `should_remove_match_when_finished`
   - [ ] `should_finish_match_when_name_has_different_case_or_padding`
