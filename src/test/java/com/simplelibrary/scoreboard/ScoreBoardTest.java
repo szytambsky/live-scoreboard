@@ -233,4 +233,16 @@ class ScoreBoardTest {
             .isThrownBy(() -> board.updateScore("Mexico", blank, 0, 5))
             .withMessage("Team names must not be blank");
     }
+
+    @Test
+    void should_throw_illegal_argument_when_updating_with_same_team_on_both_sides() {
+        board.startMatch("Mexico", "Canada");
+
+        assertThatIllegalArgumentException()
+            .isThrownBy(() -> board.updateScore("Mexico", "Mexico", 0, 5))
+            .withMessage("A team cannot play against itself");
+        assertThatIllegalArgumentException()
+            .isThrownBy(() -> board.updateScore("Mexico", " mexico ", 0, 5))
+            .withMessage("A team cannot play against itself");
+    }
 }

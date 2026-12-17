@@ -27,7 +27,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_throw_illegal_argument_when_score_is_negative`
   - [x] `should_throw_illegal_argument_when_updating_with_null_team_name`
   - [x] `should_throw_illegal_argument_when_updating_with_blank_team_name`
-  - [ ] `should_throw_illegal_argument_when_updating_with_same_team_on_both_sides`
+  - [x] `should_throw_illegal_argument_when_updating_with_same_team_on_both_sides`
   - [ ] `should_accept_update_when_score_decreases`
   - [ ] `should_leave_match_unchanged_when_score_is_the_same`
   - [x] `should_throw_match_not_found_when_updating_unknown_match`
