@@ -49,4 +49,25 @@ class SummaryOrderTest {
 
         assertThat(board.getSummary()).containsExactly(latestStarted, latestUpdated);
     }
+
+    @Test
+    void should_order_summary_like_brief_when_five_matches_played() {
+        board.startMatch("Mexico", "Canada");
+        board.startMatch("Spain", "Brazil");
+        board.startMatch("Germany", "France");
+        board.startMatch("Uruguay", "Italy");
+        board.startMatch("Argentina", "Australia");
+        board.updateScore("Mexico", "Canada", 0, 5);
+        board.updateScore("Spain", "Brazil", 10, 2);
+        board.updateScore("Germany", "France", 2, 2);
+        board.updateScore("Uruguay", "Italy", 6, 6);
+        board.updateScore("Argentina", "Australia", 3, 1);
+
+        assertThat(board.getSummary()).extracting(Match::toString).containsExactly(
+            "Uruguay 6 – Italy 6",
+            "Spain 10 – Brazil 2",
+            "Mexico 0 – Canada 5",
+            "Argentina 3 – Australia 1",
+            "Germany 2 – France 2");
+    }
 }
