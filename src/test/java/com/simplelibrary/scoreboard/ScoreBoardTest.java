@@ -271,4 +271,13 @@ class ScoreBoardTest {
         assertThat(second).isEqualTo(first);
         assertThat(board.getSummary()).containsExactly(first);
     }
+
+    @Test
+    void should_throw_match_not_found_when_team_order_is_swapped() {
+        board.startMatch("Mexico", "Canada");
+
+        assertThatThrownBy(() -> board.updateScore("Canada", "Mexico", 5, 0))
+            .isInstanceOf(MatchNotFoundException.class)
+            .hasMessage("No match in progress with home team Canada and away team Mexico");
+    }
 }
