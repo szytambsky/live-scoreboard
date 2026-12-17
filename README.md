@@ -3,7 +3,7 @@
 A small Java library that keeps the scores of football matches while they are being played.
 You can start a match, update its score, finish it, and get a sorted summary of the matches in progress.
 
-> **Status:** in progress. You can start a match and get the summary; the rest of this page describes the planned behaviour. Progress: [QA checklist](docs/QA-checklist.md).
+> **Status:** in progress. You can start a match, update its score and get the summary; the rest of this page describes the planned behaviour. Progress: [QA checklist](docs/QA-checklist.md).
 
 ## Build and test
 
@@ -24,7 +24,10 @@ ScoreBoard board = ScoreBoard.inMemory();
 Match started = board.startMatch("Mexico", "Canada"); // starts at 0-0
 // System.out.println(started); // Mexico 0 – Canada 0
 
-List<Match> summary = board.getSummary(); // contains the started match
+Match updated = board.updateScore("Mexico", "Canada", 0, 5); // sets both scores
+// System.out.println(updated); // Mexico 0 – Canada 5
+
+List<Match> summary = board.getSummary(); // contains the updated match
 ```
 
 ## Assumptions

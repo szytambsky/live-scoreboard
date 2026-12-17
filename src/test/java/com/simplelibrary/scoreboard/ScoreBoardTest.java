@@ -154,4 +154,15 @@ class ScoreBoardTest {
 
         assertThat(summary).containsExactly(first);
     }
+
+    @Test
+    void should_show_new_score_when_score_updated() {
+        board.startMatch("Mexico", "Canada");
+        Match other = board.startMatch("Spain", "Brazil");
+
+        Match updated = board.updateScore("Mexico", "Canada", 0, 5);
+
+        assertThat(updated).isEqualTo(new Match("Mexico", "Canada", 0, 5));
+        assertThat(board.getSummary()).containsExactly(updated, other);
+    }
 }
