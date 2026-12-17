@@ -34,7 +34,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_throw_match_not_found_when_team_order_is_swapped`
   - [x] `should_update_only_that_match_when_it_was_not_started_first`
   - [x] `should_show_normalised_names_when_match_not_found`
-- [ ] **4. Finish a match**
+- [x] **4. Finish a match**
   - [x] `should_remove_match_when_finished`
   - [x] `should_finish_match_when_name_has_different_case_or_padding`
   - [x] `should_throw_illegal_argument_when_finishing_with_null_team_name`

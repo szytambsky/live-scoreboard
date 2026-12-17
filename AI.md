@@ -68,6 +68,13 @@
 - **Result:** `updateScore`, `MatchNotFoundException` and 12 tests, plus a D2 exception for guard tests in the [plan](docs/plan.md).
 - **My changes:** approved the API, error messages and test order up front, in a prompt drafted with a second Claude (chat), accepted two extra tests for gaps the agent found, and chose one of five refactors.
 
+#### 9. Finish a match ([export](docs/ai/session-09-finish-match.md))
+
+- **Goal:** step 4: finish a match and return its final score.
+- **Key prompt:** "It removes the match and returns its last snapshot, with the final score, not 0-0."
+- **Result:** `finishMatch` and 8 tests, plus `ScoreBoardTest` split into one test class per operation.
+- **My changes:** approved the API and return value up front, in prompts drafted with Claude (chat); asked for the test split and a second match in the first test; added a guard test for a swapped team order; committed the split and that test myself.
+
 #### Without an export
 
 - **README and AI.md:** one page each, with TODO instead of guesses. I approved the outline first, wrote the reasons for D11, D14 and D16, and replaced synchronised methods with one private lock (D14).
@@ -102,3 +109,4 @@ Where I overrode the AI:
 | Case-sensitive names, so "Spain" and "spain" are two teams | One normalised form, always stored and shown as "Spain" (D11) |
 | An already-playing test that checked only the exception type, with padding only on the home side | It also checks which team the exception names, and padding on the away side |
 | Moving the exceptions back to the main package | Kept them in the `exceptions` subpackage (D22) |
+| A finish test with one match, ending in an empty summary | A second match that must stay on the board |
