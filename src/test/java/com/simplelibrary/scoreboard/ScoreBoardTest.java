@@ -208,4 +208,16 @@ class ScoreBoardTest {
             .isInstanceOf(MatchNotFoundException.class)
             .hasMessage("No match in progress with home team " + home + " and away team " + away);
     }
+
+    @Test
+    void should_throw_illegal_argument_when_updating_with_null_team_name() {
+        board.startMatch("Mexico", "Canada");
+
+        assertThatIllegalArgumentException()
+            .isThrownBy(() -> board.updateScore(null, "Canada", 0, 5))
+            .withMessage("Team names must not be null");
+        assertThatIllegalArgumentException()
+            .isThrownBy(() -> board.updateScore("Mexico", null, 0, 5))
+            .withMessage("Team names must not be null");
+    }
 }
