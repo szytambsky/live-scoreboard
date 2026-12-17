@@ -61,6 +61,13 @@
 - **Result:** the other 12 tests of step 2 and the code behind them, with D11 and D22 updated in the [plan](docs/plan.md).
 - **My changes:** made team names case-insensitive, kept the exceptions in their own package, tightened the already-playing test, and applied most of the Green code myself.
 
+#### 8. Update the score ([export](docs/ai/session-08-update-score.md))
+
+- **Goal:** step 3: update the score of a match in progress.
+- **Key prompt:** "For each one, break the code in a scratch copy to prove the test can fail."
+- **Result:** `updateScore`, `MatchNotFoundException` and 12 tests, plus a D2 exception for guard tests in the [plan](docs/plan.md).
+- **My changes:** approved the API, error messages and test order up front, in a prompt drafted with a second Claude (chat), accepted two extra tests for gaps the agent found, and chose one of five refactors.
+
 #### Without an export
 
 - **README and AI.md:** one page each, with TODO instead of guesses. I approved the outline first, wrote the reasons for D11, D14 and D16, and replaced synchronised methods with one private lock (D14).
