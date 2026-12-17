@@ -39,4 +39,14 @@ class SummaryOrderTest {
 
         assertThat(board.getSummary()).containsExactly(rematch, other);
     }
+
+    @Test
+    void should_keep_start_order_when_scores_are_updated_in_different_order() {
+        board.startMatch("Mexico", "Canada");
+        board.startMatch("Spain", "Brazil");
+        Match latestStarted = board.updateScore("Spain", "Brazil", 1, 0);
+        Match latestUpdated = board.updateScore("Mexico", "Canada", 0, 1);
+
+        assertThat(board.getSummary()).containsExactly(latestStarted, latestUpdated);
+    }
 }
