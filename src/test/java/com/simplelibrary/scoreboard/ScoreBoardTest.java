@@ -136,9 +136,10 @@ class ScoreBoardTest {
     @Test
     void should_throw_when_caller_modifies_summary() {
         Match started = board.startMatch("Mexico", "Canada");
+        Match other = new Match("Spain", "Brazil", 0, 0);
         List<Match> summary = board.getSummary();
 
-        assertThatThrownBy(() -> summary.add(new Match("Spain", "Brazil", 0, 0)))
+        assertThatThrownBy(() -> summary.add(other))
             .isInstanceOf(UnsupportedOperationException.class);
         assertThatThrownBy(() -> summary.remove(started))
             .isInstanceOf(UnsupportedOperationException.class);
