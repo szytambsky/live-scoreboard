@@ -144,6 +144,8 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
 - `should_throw_team_already_playing_when_either_team_is_in_progress` (D9)
 - `should_treat_teams_as_different_when_name_case_differs` (D11)
 - `should_format_match_like_brief_when_converted_to_string` (D16)
+- `should_throw_when_caller_modifies_summary` (D5)
+- `should_keep_returned_summary_unchanged_when_board_changes_later` (D5)
 
 **3. Update the score**
 - `should_show_new_score_when_score_updated`
@@ -177,8 +179,8 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
 - The five-match scenario from section 2.
 
 **8. Snapshot immutability**
-- `should_throw_when_caller_modifies_summary` (D5)
-- `should_keep_returned_summary_unchanged_when_board_changes_later` (D5)
+- Both D5 tests moved to the end of step 2. Sorting in step 5 will probably return an unmodifiable copy, so here they
+  would pass right away, with no Red. The step number stays, so references to other steps remain valid.
 
 **9. Concurrency**
 - `should_keep_all_updates_consistent_when_called_from_many_threads` (D14)
