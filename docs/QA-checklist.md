@@ -14,12 +14,16 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_throw_illegal_argument_when_starting_with_blank_team_name`
   - [x] `should_throw_illegal_argument_when_starting_with_same_team_on_both_sides`
   - [x] `should_throw_team_already_playing_when_either_team_is_in_progress`
-  - [ ] `should_treat_teams_as_different_when_name_case_differs`
+  - [ ] `should_throw_team_already_playing_when_name_case_differs`
+  - [ ] `should_throw_illegal_argument_when_team_names_differ_only_in_case`
+  - [ ] `should_collapse_spaces_when_team_name_has_extra_spaces_inside`
+  - [ ] `should_capitalise_team_names_when_match_started`
   - [ ] `should_format_match_like_brief_when_converted_to_string`
   - [ ] `should_throw_when_caller_modifies_summary`
   - [ ] `should_keep_returned_summary_unchanged_when_board_changes_later`
 - [ ] **3. Update the score**
   - [ ] `should_show_new_score_when_score_updated`
+  - [ ] `should_update_match_when_name_has_different_case_or_padding`
   - [ ] `should_throw_illegal_argument_when_score_is_negative`
   - [ ] `should_throw_illegal_argument_when_updating_with_null_team_name`
   - [ ] `should_throw_illegal_argument_when_updating_with_blank_team_name`
@@ -30,6 +34,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [ ] `should_throw_match_not_found_when_team_order_is_swapped`
 - [ ] **4. Finish a match**
   - [ ] `should_remove_match_when_finished`
+  - [ ] `should_finish_match_when_name_has_different_case_or_padding`
   - [ ] `should_throw_illegal_argument_when_finishing_with_null_team_name`
   - [ ] `should_throw_illegal_argument_when_finishing_with_blank_team_name`
   - [ ] `should_throw_illegal_argument_when_finishing_with_same_team_on_both_sides`
