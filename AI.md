@@ -68,3 +68,4 @@ Where I overrode the AI:
 | Wrapper version tied to the Enforcer minimum | The two are set separately (D18) |
 | Pushing `main` after a commit | No push to `main` without asking me |
 | Smoke test that checks the Java version | A plain smoke test, `should_run_tests_when_build_starts` |
+| The `codebase-design` skill flagged the interface with a single implementation | Kept the interface, but made it sealed with a hidden implementation (D16) |

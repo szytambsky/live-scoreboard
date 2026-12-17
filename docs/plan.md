@@ -61,7 +61,7 @@ All entries are Decided (Owner: me).
 | D1 | Java 25 LTS + Maven Wrapper. |
 | D2 | TDD (Red, Green, Refactor). Commit per Green (test + implementation together) and per Refactor; never per Red, so `main` always builds. Trade-off: Red steps are not visible in history, and the history only stays meaningful if squash merges are avoided (see D7). The fifth operation lands as one `feat` commit (tests + implementation together, one Green), on its own branch and pull request; any refactor is a separate commit. |
 | D3 | No runtime dependencies; test-only JUnit 6 + AssertJ. JaCoCo coverage: 80% for the entire project, 90% for the core classes `InMemoryScoreBoard` and `Match`. Both thresholds apply to the LINE and the BRANCH counter. |
-| D4 | Start order comes from a monotonic sequence counter, not the clock. Rationale: two starts in the same millisecond would give a random order and unstable tests. Alternative: injectable `Clock`/`Instant`. To be included in "Trade-offs made" in `README.md`. |
+| D4 | Start order comes from a monotonic sequence counter, not the clock. Rationale: two starts in the same millisecond would give a random order and unstable tests. Alternative: injectable `Clock`/`Instant`. To be included in "Trade-offs made" in `README.md`. The start number is stored in a private entry inside `InMemoryScoreBoard`, next to the `Match`; it is not part of the public API. Updating the score preserves it. Alternative: a component of `Match`, which would expose it through the accessor, the constructor and `equals`. |
 | D5 | Summary returns an immutable snapshot. Rationale: the caller cannot corrupt the board's state, and later changes do not affect a list already returned. Alternative: a live view or a defensive copy of mutable objects. |
 | D6 | Test stack: JUnit 6 + AssertJ, run by Maven Surefire. |
 | D7 | Changes reach `main` via pull requests, no squash merges (see D2). As of 2026-12-16, the squash ban is enforced in the GitHub repository settings: merge commits are enabled and squash merging is disabled (`gh repo edit --enable-merge-commit --enable-squash-merge=false`). |
@@ -73,21 +73,29 @@ All entries are Decided (Owner: me).
 | D13 (from O6) | An operation on an unknown match throws `MatchNotFoundException`, to avoid silent errors. |
 | D14 (from O7) | The scoreboard is thread-safe: every operation runs under one private lock. Rationale: checking whether a team is playing and adding the match happen as one step, callers cannot lock the board from outside, and one lock is simple and correct at this scale. Alternatives: `synchronized` methods, which lock on `this`, so external code could take the lock; `ConcurrentHashMap`, which cannot make the check and the add one step. |
 | D15 (from O16) | Updating a match with the same score is a no-op; the update is idempotent. |
-| D16 (from O17) | One interface plus one in-memory implementation. Rationale: the contract is separate from the storage, so the fifth operation or another implementation is easy to add. Alternative: a single class without an interface. `Match` is a record: immutable, with `equals`/`hashCode` for free; changing the score creates a new object. Operations return this immutable `Match` snapshot. The summary is an unmodifiable list of matches, sorted on read. Rationale: with a handful of matches, O(n log n) is negligible. Alternative: a sorted structure such as `TreeSet`, which breaks when the score of a match already inside it changes. `toString()` uses an en dash, e.g. `Uruguay 6 – Italy 6`. The separator is defined once as a constant, so tests and code cannot mix it up with a hyphen. |
+| D16 (from O17) | `ScoreBoard` is a sealed interface that permits only `InMemoryScoreBoard`, a package-private final class. Callers get a board from the static factory `ScoreBoard.inMemory()`. Rationale: the interface is the only public face, so the implementation can change without breaking callers; sealing prevents outside implementations, so adding the fifth operation is not a breaking change. Cost: library users cannot write their own implementation of `ScoreBoard`, not even a test dummy. Alternatives: a public interface plus a public implementation, where the interface only mirrors the class; a single class without an interface, where extracting one later would break callers. `Match` is a record: immutable, with `equals`/`hashCode` for free; changing the score creates a new object. Operations return this immutable `Match` snapshot. The summary is an unmodifiable list of matches, sorted on read. Rationale: with a handful of matches, O(n log n) is negligible. Alternative: a sorted structure such as `TreeSet`, which breaks when the score of a match already inside it changes. `toString()` uses an en dash, e.g. `Uruguay 6 – Italy 6`. The separator is defined once as a constant, so tests and code cannot mix it up with a hyphen. |
 | D17 (from O8) | Sequence counter only, no `Clock` injection. Start time is not part of the requirements (see D4). |
 | D18 (from O11) | `only-script` wrapper pinned to a current Maven version, 3.10.3 for now. The Enforcer sets the minimum separately (D8), which stays at 3.9. |
 | D19 (from O12) | No formatter or linter for now; `.editorconfig` covers the basics. |
 | D20 (from O13) | Plain JAR only, no sources or Javadoc jars. |
 | D21 (from O14) | Rematches are allowed after a match has finished. A finished match leaves the board; the new one gets a new start number. |
-| D22 (from O17) | Package `com.simplelibrary.scoreboard`. Types: `ScoreBoard`, `InMemoryScoreBoard`, `Match`, `MatchNotFoundException`, `TeamAlreadyPlayingException`. |
+| D22 (from O17) | Package `com.simplelibrary.scoreboard`. Public API: `ScoreBoard`, `Match`, `MatchNotFoundException`, `TeamAlreadyPlayingException`. Package-private: `InMemoryScoreBoard` (D16). |
 | D23 (from O9) | Classpath only, no `module-info`; revisit if the library grows. |
 | — | Test naming convention: `should_X_when_Y`. |
 
-API shape (D11, D16, D22):
+API shape (D4, D11, D16, D22):
 
 ```java
-public interface ScoreBoard { Match startMatch(String home, String away); /* ... */ }
-public final class InMemoryScoreBoard implements ScoreBoard { /* ... */ }
+public sealed interface ScoreBoard permits InMemoryScoreBoard {
+    static ScoreBoard inMemory() { return new InMemoryScoreBoard(); }
+    Match startMatch(String home, String away);
+    /* ... */
+}
+public record Match(String home, String away, int homeScore, int awayScore) { /* ... */ }
+final class InMemoryScoreBoard implements ScoreBoard {
+    private record Entry(Match match, long startNumber) { /* ... */ }
+    /* ... */
+}
 public class MatchNotFoundException extends IllegalStateException { /* ... */ }
 public class TeamAlreadyPlayingException extends IllegalStateException { /* ... */ }
 ```
@@ -161,6 +169,8 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
 **6. Tie-break**
 - `should_put_latest_started_first_when_totals_equal` (D4)
 - `should_rank_rematch_as_latest_when_totals_equal` (D21)
+- `should_keep_start_order_when_scores_are_updated_in_different_order` (D4): start A, then B;
+  update B first, then A to the same total; B stays on top.
 
 **7. Acceptance**
 - The five-match scenario from section 2.
