@@ -23,7 +23,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_keep_returned_summary_unchanged_when_board_changes_later`
 - [ ] **3. Update the score**
   - [x] `should_show_new_score_when_score_updated`
-  - [ ] `should_update_match_when_name_has_different_case_or_padding`
+  - [x] `should_update_match_when_name_has_different_case_or_padding`
   - [ ] `should_throw_illegal_argument_when_score_is_negative`
   - [ ] `should_throw_illegal_argument_when_updating_with_null_team_name`
   - [ ] `should_throw_illegal_argument_when_updating_with_blank_team_name`

@@ -165,4 +165,19 @@ class ScoreBoardTest {
         assertThat(updated).isEqualTo(new Match("Mexico", "Canada", 0, 5));
         assertThat(board.getSummary()).containsExactly(updated, other);
     }
+
+    @ParameterizedTest
+    @CsvSource({
+        "mexico, Canada",
+        "Mexico, CANADA",
+        "' Mexico ', Canada",
+        "Mexico, ' Canada '"
+    })
+    void should_update_match_when_name_has_different_case_or_padding(String home, String away) {
+        board.startMatch("Mexico", "Canada");
+
+        board.updateScore(home, away, 0, 5);
+
+        assertThat(board.getSummary()).containsExactly(new Match("Mexico", "Canada", 0, 5));
+    }
 }

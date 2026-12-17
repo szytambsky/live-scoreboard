@@ -31,7 +31,7 @@ final class InMemoryScoreBoard implements ScoreBoard {
         Match updated = new Match(home, away, homeScore, awayScore);
         for (int i = 0; i < matches.size(); i++) {
             Match match = matches.get(i);
-            if (match.home().equals(home) && match.away().equals(away)) {
+            if (match.home().equals(updated.home()) && match.away().equals(updated.away())) {
                 matches.set(i, updated);
             }
         }
