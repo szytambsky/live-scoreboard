@@ -220,4 +220,17 @@ class ScoreBoardTest {
             .isThrownBy(() -> board.updateScore("Mexico", null, 0, 5))
             .withMessage("Team names must not be null");
     }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", "   "})
+    void should_throw_illegal_argument_when_updating_with_blank_team_name(String blank) {
+        board.startMatch("Mexico", "Canada");
+
+        assertThatIllegalArgumentException()
+            .isThrownBy(() -> board.updateScore(blank, "Canada", 0, 5))
+            .withMessage("Team names must not be blank");
+        assertThatIllegalArgumentException()
+            .isThrownBy(() -> board.updateScore("Mexico", blank, 0, 5))
+            .withMessage("Team names must not be blank");
+    }
 }
