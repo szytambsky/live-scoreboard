@@ -92,4 +92,16 @@ class FinishMatchTest {
             .isInstanceOf(MatchNotFoundException.class)
             .hasMessage("No match in progress with home team " + home + " and away team " + away);
     }
+
+    @Test
+    void should_allow_rematch_when_previous_match_finished() {
+        board.startMatch("Mexico", "Canada");
+        board.updateScore("Mexico", "Canada", 0, 5);
+        board.finishMatch("Mexico", "Canada");
+
+        Match rematch = board.startMatch("Mexico", "Canada");
+
+        assertThat(rematch).isEqualTo(new Match("Mexico", "Canada", 0, 0));
+        assertThat(board.getSummary()).containsExactly(rematch);
+    }
 }
