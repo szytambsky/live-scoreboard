@@ -37,7 +37,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
 - [ ] **4. Finish a match**
   - [x] `should_remove_match_when_finished`
   - [x] `should_finish_match_when_name_has_different_case_or_padding`
-  - [ ] `should_throw_illegal_argument_when_finishing_with_null_team_name`
+  - [x] `should_throw_illegal_argument_when_finishing_with_null_team_name`
   - [ ] `should_throw_illegal_argument_when_finishing_with_blank_team_name`
   - [ ] `should_throw_illegal_argument_when_finishing_with_same_team_on_both_sides`
   - [ ] `should_throw_match_not_found_when_finishing_unknown_match`

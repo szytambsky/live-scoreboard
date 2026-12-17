@@ -1,6 +1,7 @@
 package com.simplelibrary.scoreboard;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -36,5 +37,17 @@ class FinishMatchTest {
 
         assertThat(finished).isEqualTo(new Match("Mexico", "Canada", 0, 0));
         assertThat(board.getSummary()).isEmpty();
+    }
+
+    @Test
+    void should_throw_illegal_argument_when_finishing_with_null_team_name() {
+        board.startMatch("Mexico", "Canada");
+
+        assertThatIllegalArgumentException()
+            .isThrownBy(() -> board.finishMatch(null, "Canada"))
+            .withMessage("Team names must not be null");
+        assertThatIllegalArgumentException()
+            .isThrownBy(() -> board.finishMatch("Mexico", null))
+            .withMessage("Team names must not be null");
     }
 }
