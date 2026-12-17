@@ -1,5 +1,6 @@
 package com.simplelibrary.scoreboard;
 
+import com.simplelibrary.scoreboard.exceptions.MatchNotFoundException;
 import com.simplelibrary.scoreboard.exceptions.TeamAlreadyPlayingException;
 
 import java.util.ArrayList;
@@ -33,9 +34,10 @@ final class InMemoryScoreBoard implements ScoreBoard {
             Match match = matches.get(i);
             if (match.home().equals(updated.home()) && match.away().equals(updated.away())) {
                 matches.set(i, updated);
+                return updated;
             }
         }
-        return updated;
+        throw new MatchNotFoundException(updated.home(), updated.away());
     }
 
     @Override

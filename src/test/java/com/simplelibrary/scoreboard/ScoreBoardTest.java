@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.simplelibrary.scoreboard.exceptions.MatchNotFoundException;
 import com.simplelibrary.scoreboard.exceptions.TeamAlreadyPlayingException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -192,5 +193,19 @@ class ScoreBoardTest {
         assertThatIllegalArgumentException()
             .isThrownBy(() -> board.updateScore("Mexico", "Canada", homeScore, awayScore))
             .withMessage("Scores must not be negative");
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "Spain, Brazil",
+        "Mexico, Brazil",
+        "Brazil, Canada"
+    })
+    void should_throw_match_not_found_when_updating_unknown_match(String home, String away) {
+        board.startMatch("Mexico", "Canada");
+
+        assertThatThrownBy(() -> board.updateScore(home, away, 0, 5))
+            .isInstanceOf(MatchNotFoundException.class)
+            .hasMessage("No match in progress with home team " + home + " and away team " + away);
     }
 }

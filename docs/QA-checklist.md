@@ -30,7 +30,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [ ] `should_throw_illegal_argument_when_updating_with_same_team_on_both_sides`
   - [ ] `should_accept_update_when_score_decreases`
   - [ ] `should_leave_match_unchanged_when_score_is_the_same`
-  - [ ] `should_throw_match_not_found_when_updating_unknown_match`
+  - [x] `should_throw_match_not_found_when_updating_unknown_match`
   - [ ] `should_throw_match_not_found_when_team_order_is_swapped`
 - [ ] **4. Finish a match**
   - [ ] `should_remove_match_when_finished`
