@@ -4,6 +4,7 @@ import com.simplelibrary.scoreboard.exceptions.MatchNotFoundException;
 import com.simplelibrary.scoreboard.exceptions.TeamAlreadyPlayingException;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 final class InMemoryScoreBoard implements ScoreBoard {
@@ -52,6 +53,12 @@ final class InMemoryScoreBoard implements ScoreBoard {
 
     @Override
     public List<Match> getSummary() {
-        return List.copyOf(matches);
+        return matches.stream()
+            .sorted(Comparator.comparingInt(InMemoryScoreBoard::totalScore).reversed())
+            .toList();
+    }
+
+    private static int totalScore(Match match) {
+        return match.homeScore() + match.awayScore();
     }
 }

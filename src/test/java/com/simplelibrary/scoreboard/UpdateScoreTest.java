@@ -147,7 +147,7 @@ class UpdateScoreTest {
         Match updated = board.updateScore("Spain", "Brazil", 10, 2);
 
         assertThat(updated).isEqualTo(new Match("Spain", "Brazil", 10, 2));
-        assertThat(board.getSummary()).containsExactly(first, updated);
+        assertThat(board.getSummary()).containsExactlyInAnyOrder(first, updated);
     }
 
     @Test

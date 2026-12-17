@@ -1,0 +1,22 @@
+package com.simplelibrary.scoreboard;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import org.junit.jupiter.api.Test;
+
+class SummaryOrderTest {
+
+    private final ScoreBoard board = ScoreBoard.inMemory();
+
+    @Test
+    void should_order_by_total_score_when_totals_differ() {
+        board.startMatch("Mexico", "Canada");
+        board.startMatch("Spain", "Brazil");
+        board.startMatch("Germany", "France");
+        Match low = board.updateScore("Germany", "France", 1, 0);
+        Match high = board.updateScore("Spain", "Brazil", 2, 2);
+        Match middle = board.updateScore("Mexico", "Canada", 0, 2);
+
+        assertThat(board.getSummary()).containsExactly(high, middle, low);
+    }
+}
