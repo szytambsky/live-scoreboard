@@ -54,6 +54,13 @@
 - **Result:** the first two tests and the code behind them, plus a one-time D2 exception and a new test order in the [plan](docs/plan.md).
 - **My changes:** made the code commits myself, moved the board into a shared test field, and split step 2 into two pull requests.
 
+#### 7. Start a match: the rules ([export](docs/ai/session-07-start-match-rules.md))
+
+- **Goal:** finish step 2: name checks, busy teams, text format and an immutable summary.
+- **Key prompt:** "Normalise in the Match constructor, not in toString()."
+- **Result:** the other 12 tests of step 2 and the code behind them, with D11 and D22 updated in the [plan](docs/plan.md).
+- **My changes:** made team names case-insensitive, kept the exceptions in their own package, tightened the already-playing test, and applied most of the Green code myself.
+
 #### Without an export
 
 - **README and AI.md:** one page each, with TODO instead of guesses. I approved the outline first, wrote the reasons for D11, D14 and D16, and replaced synchronised methods with one private lock (D14).
@@ -85,3 +92,6 @@ Where I overrode the AI:
 | The `codebase-design` skill flagged the interface with a single implementation | Kept the interface, but made it sealed with a hidden implementation (D16) |
 | Snapshot tests left in step 8, after sorting | Moved to the end of step 2, so they can fail first (D5) |
 | A new board created inside every test | One `private final` board field; JUnit still gives each test a fresh board |
+| Case-sensitive names, so "Spain" and "spain" are two teams | One normalised form, always stored and shown as "Spain" (D11) |
+| An already-playing test that checked only the exception type, with padding only on the home side | It also checks which team the exception names, and padding on the away side |
+| Moving the exceptions back to the main package | Kept them in the `exceptions` subpackage (D22) |

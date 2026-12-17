@@ -7,7 +7,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
 - [x] **0. Bootstrap**: Maven Wrapper, `pom.xml`, CI on JDK 25 using GitHub Actions, one smoke test
 - [x] **1. Summary**
   - [x] `should_return_empty_summary_when_no_match_started`
-- [ ] **2. Start a match**
+- [x] **2. Start a match**
   - [x] `should_list_match_at_0_0_when_match_started`
   - [x] `should_strip_whitespace_when_team_name_is_padded`
   - [x] `should_throw_illegal_argument_when_starting_with_null_team_name`
