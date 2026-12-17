@@ -43,4 +43,10 @@ class ScoreBoardTest {
         assertThatIllegalArgumentException().isThrownBy(() -> board.startMatch(blank, "Canada"));
         assertThatIllegalArgumentException().isThrownBy(() -> board.startMatch("Mexico", blank));
     }
+
+    @Test
+    void should_throw_illegal_argument_when_starting_with_same_team_on_both_sides() {
+        assertThatIllegalArgumentException().isThrownBy(() -> board.startMatch("Mexico", "Mexico"));
+        assertThatIllegalArgumentException().isThrownBy(() -> board.startMatch("Mexico", " Mexico "));
+    }
 }

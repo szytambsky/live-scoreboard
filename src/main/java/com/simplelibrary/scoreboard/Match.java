@@ -11,5 +11,8 @@ public record Match(String home, String away, int homeScore, int awayScore) {
         }
         home = home.strip();
         away = away.strip();
+        if (home.equals(away)) {
+            throw new IllegalArgumentException("A team cannot play against itself");
+        }
     }
 }
