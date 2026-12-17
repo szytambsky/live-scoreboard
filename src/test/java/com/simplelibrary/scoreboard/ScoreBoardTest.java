@@ -245,4 +245,19 @@ class ScoreBoardTest {
             .isThrownBy(() -> board.updateScore("Mexico", " mexico ", 0, 5))
             .withMessage("A team cannot play against itself");
     }
+
+    @ParameterizedTest
+    @CsvSource({
+        "2, 2",
+        "3, 1"
+    })
+    void should_accept_update_when_score_decreases(int homeScore, int awayScore) {
+        board.startMatch("Mexico", "Canada");
+        board.updateScore("Mexico", "Canada", 3, 2);
+
+        Match updated = board.updateScore("Mexico", "Canada", homeScore, awayScore);
+
+        assertThat(updated).isEqualTo(new Match("Mexico", "Canada", homeScore, awayScore));
+        assertThat(board.getSummary()).containsExactly(updated);
+    }
 }
