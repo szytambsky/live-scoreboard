@@ -68,7 +68,7 @@ All entries are Decided (Owner: me).
 | D8 (from O10) | Build independent of the local machine: `maven.compiler.release=25` instead of source/target; Maven Enforcer requiring Java 25+ and a minimum Maven version; plugin and library versions kept in `<properties>`; CI build on JDK 25; no toolchains. |
 | D9 (from O2) | Starting a match is rejected if either team is already in a match in progress. Covers duplicate matches. |
 | D10 (from O3) | A match is identified by the ordered pair (home, away); a swapped order is a different match. |
-| D11 (from O4) | Team names are stripped of leading and trailing whitespace and compared case-sensitively. Rationale: " Spain" and "Spain" cannot become two teams by accident, and case-sensitive names keep the keys simple. Alternative: case-insensitive matching. Because names are case-sensitive, "Spain" and "spain" are different teams; this will be noted in "Trade-offs made" in `README.md`. Null or blank team names and the same team on both sides throw `IllegalArgumentException`. State conflicts use two custom exceptions: `MatchNotFoundException` and `TeamAlreadyPlayingException`. |
+| D11 (from O4) | Team names are normalised in the `Match` constructor, not in `toString()`: leading and trailing whitespace is stripped, runs of whitespace inside a name become one space, then each word (split on a space or a hyphen) is capitalised and the rest is lower case, using `Locale.ROOT`. "spain", "SPAIN" and " Spain " are the same team, always stored and shown as "Spain"; `"South  Korea"` is the same team as `"South Korea"`. Rationale: one team cannot enter the board twice because of case or spacing, and names always look the same. Cost: "USA" becomes "Usa" and "DR Congo" becomes "Dr Congo"; there are no special cases. This will be noted in "Trade-offs made" in `README.md`. Alternative: case-sensitive names, where "Spain" and "spain" are different teams. Null or blank team names and the same team on both sides throw `IllegalArgumentException`. State conflicts use two custom exceptions: `MatchNotFoundException` and `TeamAlreadyPlayingException`. |
 | D12 (from O5) | Negative scores throw `IllegalArgumentException`. A score may decrease, e.g. from 3:2 to 2:2 after VAR. |
 | D13 (from O6) | An operation on an unknown match throws `MatchNotFoundException`, to avoid silent errors. |
 | D14 (from O7) | The scoreboard is thread-safe: every operation runs under one private lock. Rationale: checking whether a team is playing and adding the match happen as one step, callers cannot lock the board from outside, and one lock is simple and correct at this scale. Alternatives: `synchronized` methods, which lock on `this`, so external code could take the lock; `ConcurrentHashMap`, which cannot make the check and the add one step. |
@@ -79,7 +79,7 @@ All entries are Decided (Owner: me).
 | D19 (from O12) | No formatter or linter for now; `.editorconfig` covers the basics. |
 | D20 (from O13) | Plain JAR only, no sources or Javadoc jars. |
 | D21 (from O14) | Rematches are allowed after a match has finished. A finished match leaves the board; the new one gets a new start number. |
-| D22 (from O17) | Package `com.simplelibrary.scoreboard`. Public API: `ScoreBoard`, `Match`, `MatchNotFoundException`, `TeamAlreadyPlayingException`. Package-private: `InMemoryScoreBoard` (D16). |
+| D22 (from O17) | Package `com.simplelibrary.scoreboard`, with the exceptions in `com.simplelibrary.scoreboard.exceptions`. Public API: `ScoreBoard`, `Match`, `MatchNotFoundException`, `TeamAlreadyPlayingException`. Package-private: `InMemoryScoreBoard` (D16). |
 | D23 (from O9) | Classpath only, no `module-info`; revisit if the library grows. |
 | — | Test naming convention: `should_X_when_Y`. |
 
@@ -92,11 +92,16 @@ public sealed interface ScoreBoard permits InMemoryScoreBoard {
     List<Match> getSummary();
     /* ... */
 }
-public record Match(String home, String away, int homeScore, int awayScore) { /* ... */ }
+public record Match(String home, String away, int homeScore, int awayScore) {
+    public Match { /* validates and normalises the names (D11) */ }
+    /* ... */
+}
 final class InMemoryScoreBoard implements ScoreBoard {
     private record Entry(Match match, long startNumber) { /* ... */ }
     /* ... */
 }
+
+// package com.simplelibrary.scoreboard.exceptions
 public class MatchNotFoundException extends IllegalStateException { /* ... */ }
 public class TeamAlreadyPlayingException extends IllegalStateException { /* ... */ }
 ```
@@ -142,13 +147,17 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
 - `should_throw_illegal_argument_when_starting_with_blank_team_name` (D11)
 - `should_throw_illegal_argument_when_starting_with_same_team_on_both_sides` (D11)
 - `should_throw_team_already_playing_when_either_team_is_in_progress` (D9)
-- `should_treat_teams_as_different_when_name_case_differs` (D11)
+- `should_throw_team_already_playing_when_name_case_differs` (D9, D11)
+- `should_throw_illegal_argument_when_team_names_differ_only_in_case` (D11)
+- `should_collapse_spaces_when_team_name_has_extra_spaces_inside` (D11)
+- `should_capitalise_team_names_when_match_started` (D11)
 - `should_format_match_like_brief_when_converted_to_string` (D16)
 - `should_throw_when_caller_modifies_summary` (D5)
 - `should_keep_returned_summary_unchanged_when_board_changes_later` (D5)
 
 **3. Update the score**
 - `should_show_new_score_when_score_updated`
+- `should_update_match_when_name_has_different_case_or_padding` (D11)
 - `should_throw_illegal_argument_when_score_is_negative` (D12)
 - `should_throw_illegal_argument_when_updating_with_null_team_name` (D11)
 - `should_throw_illegal_argument_when_updating_with_blank_team_name` (D11)
@@ -160,6 +169,7 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
 
 **4. Finish a match**
 - `should_remove_match_when_finished`
+- `should_finish_match_when_name_has_different_case_or_padding` (D11)
 - `should_throw_illegal_argument_when_finishing_with_null_team_name` (D11)
 - `should_throw_illegal_argument_when_finishing_with_blank_team_name` (D11)
 - `should_throw_illegal_argument_when_finishing_with_same_team_on_both_sides` (D11)

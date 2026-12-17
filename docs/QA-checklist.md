@@ -7,19 +7,23 @@ Tracks progress and acceptance checks for `docs/plan.md`.
 - [x] **0. Bootstrap**: Maven Wrapper, `pom.xml`, CI on JDK 25 using GitHub Actions, one smoke test
 - [x] **1. Summary**
   - [x] `should_return_empty_summary_when_no_match_started`
-- [ ] **2. Start a match**
+- [x] **2. Start a match**
   - [x] `should_list_match_at_0_0_when_match_started`
-  - [ ] `should_strip_whitespace_when_team_name_is_padded`
-  - [ ] `should_throw_illegal_argument_when_starting_with_null_team_name`
-  - [ ] `should_throw_illegal_argument_when_starting_with_blank_team_name`
-  - [ ] `should_throw_illegal_argument_when_starting_with_same_team_on_both_sides`
-  - [ ] `should_throw_team_already_playing_when_either_team_is_in_progress`
-  - [ ] `should_treat_teams_as_different_when_name_case_differs`
-  - [ ] `should_format_match_like_brief_when_converted_to_string`
-  - [ ] `should_throw_when_caller_modifies_summary`
-  - [ ] `should_keep_returned_summary_unchanged_when_board_changes_later`
+  - [x] `should_strip_whitespace_when_team_name_is_padded`
+  - [x] `should_throw_illegal_argument_when_starting_with_null_team_name`
+  - [x] `should_throw_illegal_argument_when_starting_with_blank_team_name`
+  - [x] `should_throw_illegal_argument_when_starting_with_same_team_on_both_sides`
+  - [x] `should_throw_team_already_playing_when_either_team_is_in_progress`
+  - [x] `should_throw_team_already_playing_when_name_case_differs`
+  - [x] `should_throw_illegal_argument_when_team_names_differ_only_in_case`
+  - [x] `should_collapse_spaces_when_team_name_has_extra_spaces_inside`
+  - [x] `should_capitalise_team_names_when_match_started`
+  - [x] `should_format_match_like_brief_when_converted_to_string`
+  - [x] `should_throw_when_caller_modifies_summary`
+  - [x] `should_keep_returned_summary_unchanged_when_board_changes_later`
 - [ ] **3. Update the score**
   - [ ] `should_show_new_score_when_score_updated`
+  - [ ] `should_update_match_when_name_has_different_case_or_padding`
   - [ ] `should_throw_illegal_argument_when_score_is_negative`
   - [ ] `should_throw_illegal_argument_when_updating_with_null_team_name`
   - [ ] `should_throw_illegal_argument_when_updating_with_blank_team_name`
@@ -30,6 +34,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [ ] `should_throw_match_not_found_when_team_order_is_swapped`
 - [ ] **4. Finish a match**
   - [ ] `should_remove_match_when_finished`
+  - [ ] `should_finish_match_when_name_has_different_case_or_padding`
   - [ ] `should_throw_illegal_argument_when_finishing_with_null_team_name`
   - [ ] `should_throw_illegal_argument_when_finishing_with_blank_team_name`
   - [ ] `should_throw_illegal_argument_when_finishing_with_same_team_on_both_sides`

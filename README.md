@@ -22,6 +22,7 @@ Later runs use the local cache. CI runs the same command on JDK 25.
 ScoreBoard board = ScoreBoard.inMemory();
 
 Match started = board.startMatch("Mexico", "Canada"); // starts at 0-0
+// System.out.println(started); // Mexico 0 – Canada 0
 
 List<Match> summary = board.getSummary(); // contains the started match
 ```
@@ -45,7 +46,7 @@ D-numbers refer to the [plan](docs/plan.md#3-decisions).
 | D16 | `Match` is a record; a score change creates a new object | Immutable, with `equals`/`hashCode` for free | – |
 | D16 | `ScoreBoard` is a sealed interface; `ScoreBoard.inMemory()` creates the board and the implementation is hidden | The implementation can change without breaking callers. No outside implementations, so adding the fifth operation is not a breaking change | Public interface plus public implementation (the interface only mirrors the class); a single class without an interface (extracting one later would break callers) |
 | D21 | Rematches are allowed | A finished match leaves the board; the new one gets a new start number | Forbidding them |
-| D22 | Public API: `ScoreBoard`, `Match`, `MatchNotFoundException`, `TeamAlreadyPlayingException` | See D16 | – |
+| D22 | Public API: `ScoreBoard`, `Match`, and in the `exceptions` subpackage `MatchNotFoundException`, `TeamAlreadyPlayingException` | See D16 | – |
 
 ## Trade-offs made
 
@@ -53,10 +54,10 @@ D-numbers refer to the [plan](docs/plan.md#3-decisions).
   - Cost: no start time is stored.
   - Rejected: an injectable `Clock`.
   - The start number stays inside the board and survives score updates. Rejected: a component of `Match`, which would expose it through the accessor, the constructor and `equals`.
-- **Names are stripped but case-sensitive (D11).** `" Spain"` and `"Spain"` cannot become two teams by accident, and the keys stay simple.
+- **Names are normalised (D11).** `"spain"`, `"SPAIN"` and `" Spain "` are the same team, always stored and shown as `"Spain"`. Each word is capitalised, also after a hyphen: `"Guinea-Bissau"`. Extra spaces inside a name become one: `"South  Korea"` is `"South Korea"`.
   - Null or blank names, or the same team on both sides, throw `IllegalArgumentException`.
-  - Cost: `"Spain"` and `"spain"` are different teams.
-  - Rejected: case-insensitive matching.
+  - Cost: `"USA"` becomes `"Usa"` and `"DR Congo"` becomes `"Dr Congo"`; there are no special cases.
+  - Rejected: case-sensitive names, where `"Spain"` and `"spain"` are different teams.
 - **Thread-safe with one lock (D14).** The board is thread-safe: every operation runs under one private lock, so checking whether a team is playing and adding the match happen as one step. Simple and correct at this scale.
   - Rejected: `synchronized` methods, because callers could lock the board from outside.
   - Rejected: `ConcurrentHashMap`, because it cannot make the check and the add one step.
