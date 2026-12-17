@@ -10,6 +10,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.util.List;
+
 class ScoreBoardTest {
 
     private final ScoreBoard board = ScoreBoard.inMemory();
@@ -129,5 +131,16 @@ class ScoreBoardTest {
     void should_format_match_like_brief_when_converted_to_string(
         String home, String away, int homeScore, int awayScore, String expected) {
         assertThat(new Match(home, away, homeScore, awayScore)).hasToString(expected);
+    }
+
+    @Test
+    void should_throw_when_caller_modifies_summary() {
+        Match started = board.startMatch("Mexico", "Canada");
+        List<Match> summary = board.getSummary();
+
+        assertThatThrownBy(() -> summary.add(new Match("Spain", "Brazil", 0, 0)))
+            .isInstanceOf(UnsupportedOperationException.class);
+        assertThatThrownBy(() -> summary.remove(started))
+            .isInstanceOf(UnsupportedOperationException.class);
     }
 }

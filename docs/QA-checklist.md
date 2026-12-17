@@ -19,7 +19,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_collapse_spaces_when_team_name_has_extra_spaces_inside`
   - [x] `should_capitalise_team_names_when_match_started`
   - [x] `should_format_match_like_brief_when_converted_to_string`
-  - [ ] `should_throw_when_caller_modifies_summary`
+  - [x] `should_throw_when_caller_modifies_summary`
   - [ ] `should_keep_returned_summary_unchanged_when_board_changes_later`
 - [ ] **3. Update the score**
   - [ ] `should_show_new_score_when_score_updated`
