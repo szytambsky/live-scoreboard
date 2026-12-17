@@ -191,11 +191,12 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
   update B first, then A to the same total; B stays on top.
 
 **7. Acceptance**
-- The five-match scenario from section 2.
+- `should_order_summary_like_brief_when_five_matches_played`: the five-match scenario from section 2.
 
 **8. Snapshot immutability**
-- Both D5 tests moved to the end of step 2. Sorting in step 5 will probably return an unmodifiable copy, so here they
-  would pass right away, with no Red. The step number stays, so references to other steps remain valid.
+- Both D5 tests moved to the end of step 2, so they could fail first. In step 5, `List.copyOf` was replaced by the
+  sort's `toList()`, which is also unmodifiable; both D5 tests still pass. The step number stays, so references to
+  other steps remain valid.
 
 **9. Concurrency**
 - `should_keep_all_updates_consistent_when_called_from_many_threads` (D14)

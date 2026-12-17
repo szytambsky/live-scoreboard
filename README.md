@@ -3,7 +3,7 @@
 A small Java library that keeps the scores of football matches while they are being played.
 You can start a match, update its score, finish it, and get a sorted summary of the matches in progress.
 
-> **Status:** in progress. You can start a match, update its score, finish it and get the summary. Not built yet: sorting with start numbers, and thread safety; this page already describes them. Progress: [QA checklist](docs/QA-checklist.md).
+> **Status:** in progress. You can start a match, update its score, finish it and get the sorted summary. Not built yet: thread safety; this page already describes it. Progress: [QA checklist](docs/QA-checklist.md).
 
 ## Build and test
 
@@ -71,8 +71,8 @@ D-numbers refer to the [plan](docs/plan.md#3-decisions).
   - Cost: library users cannot write their own implementation, not even a test dummy.
 - **The summary is sorted on every read (D16).** With a handful of matches, O(n log n) is negligible.
   - Rejected: a sorted structure such as `TreeSet`. It breaks when the score of a match already inside it changes.
-- **The summary becomes a snapshot before it is sorted (D5).** Sorting will probably return an unmodifiable copy anyway, so tests written after it would pass right away and prove nothing new. Written first, they fail first.
-  - Cost: the copying code may be replaced when sorting is added.
+- **The summary became a snapshot before it was sorted (D5).** Sorting returns an unmodifiable copy anyway, so tests written after it would have passed right away and proved nothing new. Written first, they failed first.
+  - Cost: the copying code was replaced when sorting was added: `List.copyOf` became the sort's `toList()`. Both snapshot tests still pass.
   - Rejected: testing the snapshot after sorting.
 
 ## Additional operation

@@ -43,13 +43,14 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_throw_match_not_found_when_finishing_unknown_match`
   - [x] `should_throw_match_not_found_when_finishing_with_swapped_team_order`
   - [x] `should_allow_rematch_when_previous_match_finished`
-- [ ] **5. Ordering by total score**
-  - [ ] `should_order_by_total_score_when_totals_differ`
-- [ ] **6. Tie-break**
-  - [ ] `should_put_latest_started_first_when_totals_equal`
-  - [ ] `should_rank_rematch_as_latest_when_totals_equal`
-  - [ ] `should_keep_start_order_when_scores_are_updated_in_different_order`
-- [ ] **7. Acceptance**: the five-match scenario from section 2 of the plan
+- [x] **5. Ordering by total score**
+  - [x] `should_order_by_total_score_when_totals_differ`
+- [x] **6. Tie-break**
+  - [x] `should_put_latest_started_first_when_totals_equal`
+  - [x] `should_rank_rematch_as_latest_when_totals_equal`
+  - [x] `should_keep_start_order_when_scores_are_updated_in_different_order`
+- [x] **7. Acceptance**: the five-match scenario from section 2 of the plan
+  - [x] `should_order_summary_like_brief_when_five_matches_played`
 - [ ] **8. Snapshot immutability**: both tests moved to the end of step 2
 - [ ] **9. Concurrency**
   - [ ] `should_keep_all_updates_consistent_when_called_from_many_threads`
@@ -60,7 +61,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
 
 - [ ] `./mvnw verify` is green
 - [ ] JaCoCo thresholds from D3 are met
-- [ ] The acceptance scenario passes
+- [x] The acceptance scenario passes
 - [ ] `README.md` has Assumptions, Reasoning and Trade-offs made; `AI.md` is complete
 - [ ] The fifth operation is in its own `feat` commit
 - [ ] No TODOs remain

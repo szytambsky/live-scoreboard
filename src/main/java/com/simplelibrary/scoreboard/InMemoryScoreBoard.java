@@ -4,23 +4,41 @@ import com.simplelibrary.scoreboard.exceptions.MatchNotFoundException;
 import com.simplelibrary.scoreboard.exceptions.TeamAlreadyPlayingException;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 final class InMemoryScoreBoard implements ScoreBoard {
 
-    private final List<Match> matches = new ArrayList<>();
+    private static final Comparator<Entry> SUMMARY_ORDER =
+        Comparator.comparingInt(Entry::totalScore).reversed()
+            .thenComparing(Comparator.comparingLong(Entry::startNumber).reversed());
+
+    private final List<Entry> entries = new ArrayList<>();
+    private long nextStartNumber;
+
+    private record Entry(Match match, long startNumber) {
+
+        int totalScore() {
+            return match.homeScore() + match.awayScore();
+        }
+
+        Entry withMatch(Match updated) {
+            return new Entry(updated, startNumber);
+        }
+    }
 
     @Override
     public Match startMatch(String home, String away) {
         Match match = new Match(home, away, 0, 0);
         requireNotPlaying(match.home());
         requireNotPlaying(match.away());
-        matches.add(match);
+        entries.add(new Entry(match, nextStartNumber++));
         return match;
     }
 
     private void requireNotPlaying(String team) {
-        for (Match match : matches) {
+        for (Entry entry : entries) {
+            Match match = entry.match();
             if (match.home().equals(team) || match.away().equals(team)) {
                 throw new TeamAlreadyPlayingException(team);
             }
@@ -30,13 +48,14 @@ final class InMemoryScoreBoard implements ScoreBoard {
     @Override
     public Match updateScore(String home, String away, int homeScore, int awayScore) {
         Match updated = new Match(home, away, homeScore, awayScore);
-        matches.set(indexOf(updated), updated);
+        int index = indexOf(updated);
+        entries.set(index, entries.get(index).withMatch(updated));
         return updated;
     }
 
     private int indexOf(Match wanted) {
-        for (int i = 0; i < matches.size(); i++) {
-            Match match = matches.get(i);
+        for (int i = 0; i < entries.size(); i++) {
+            Match match = entries.get(i).match();
             if (match.home().equals(wanted.home()) && match.away().equals(wanted.away())) {
                 return i;
             }
@@ -47,11 +66,14 @@ final class InMemoryScoreBoard implements ScoreBoard {
     @Override
     public Match finishMatch(String home, String away) {
         Match wanted = new Match(home, away, 0, 0);
-        return matches.remove(indexOf(wanted));
+        return entries.remove(indexOf(wanted)).match();
     }
 
     @Override
     public List<Match> getSummary() {
-        return List.copyOf(matches);
+        return entries.stream()
+            .sorted(SUMMARY_ORDER)
+            .map(Entry::match)
+            .toList();
     }
 }

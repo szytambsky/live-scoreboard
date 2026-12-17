@@ -75,6 +75,13 @@
 - **Result:** `finishMatch` and 8 tests, plus `ScoreBoardTest` split into one test class per operation.
 - **My changes:** approved the API and return value up front, in prompts drafted with Claude (chat); asked for the test split and a second match in the first test; added a guard test for a swapped team order; committed the split and that test myself.
 
+#### 10. Sort the summary ([export](docs/ai/session-10-sort-summary.md))
+
+- **Goal:** steps 5–7: sort the summary by total score, newest first on a tie, and pass the brief's five-match scenario.
+- **Key prompt:** "Start number: a private record Entry(Match match, long startNumber) with a counter (D4). Update keeps it, and a rematch gets a new one."
+- **Result:** the sorted summary, 5 tests in `SummaryOrderTest`, two refactors on `Entry`, and the acceptance test named in the [plan](docs/plan.md).
+- **My changes:** decided the total score and the start number stay private up front; when the sort broke an order-dependent update test, I fixed it myself and committed it with test 1; chose two of three refactors.
+
 #### Without an export
 
 - **README and AI.md:** one page each, with TODO instead of guesses. I approved the outline first, wrote the reasons for D11, D14 and D16, and replaced synchronised methods with one private lock (D14).
