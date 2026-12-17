@@ -40,6 +40,13 @@
 - **Result:** Maven Wrapper, [pom.xml](pom.xml), [CI workflow](.github/workflows/ci.yml) and one smoke test.
 - **My changes:** I chose a simpler smoke test, asked for a pinned Maven checksum and verified it myself, and tested the build locally before any build file was committed.
 
+#### 5. Sealed scoreboard ([export](docs/ai/session-05-sealed-scoreboard.md))
+
+- **Goal:** find useful skills and settle the public API before the first TDD step.
+- **Key prompt:** "ScoreBoard becomes a sealed interface that permits only InMemoryScoreBoard, with a static factory ScoreBoard.inMemory()."
+- **Result:** D4, D16 and D22 updated in the [plan](docs/plan.md), and one new tie-break test in step 6.
+- **My changes:** kept the interface but sealed it, asked for its cost to be documented, and put the start number in a private entry.
+
 #### Without an export
 
 - **README and AI.md:** one page each, with TODO instead of guesses. I approved the outline first, wrote the reasons for D11, D14 and D16, and replaced synchronised methods with one private lock (D14).
@@ -68,3 +75,4 @@ Where I overrode the AI:
 | Wrapper version tied to the Enforcer minimum | The two are set separately (D18) |
 | Pushing `main` after a commit | No push to `main` without asking me |
 | Smoke test that checks the Java version | A plain smoke test, `should_run_tests_when_build_starts` |
+| The `codebase-design` skill flagged the interface with a single implementation | Kept the interface, but made it sealed with a hidden implementation (D16) |

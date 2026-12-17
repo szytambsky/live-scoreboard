@@ -37,21 +37,25 @@ D-numbers refer to the [plan](docs/plan.md#3-decisions).
 | D13 | An unknown match throws `MatchNotFoundException` | No silent errors | Ignoring it; returning a boolean or `Optional` |
 | D15 | Updating to the same score changes nothing | Updates are idempotent | Throwing an error |
 | D16 | `Match` is a record; a score change creates a new object | Immutable, with `equals`/`hashCode` for free | – |
-| D16 | One interface, one in-memory implementation | The contract is separate from the storage, so the fifth operation or another implementation is easy to add | A single class without an interface |
+| D16 | `ScoreBoard` is a sealed interface; `ScoreBoard.inMemory()` creates the board and the implementation is hidden | The implementation can change without breaking callers. No outside implementations, so adding the fifth operation is not a breaking change | Public interface plus public implementation (the interface only mirrors the class); a single class without an interface (extracting one later would break callers) |
 | D21 | Rematches are allowed | A finished match leaves the board; the new one gets a new start number | Forbidding them |
+| D22 | Public API: `ScoreBoard`, `Match`, `MatchNotFoundException`, `TeamAlreadyPlayingException` | See D16 | – |
 
 ## Trade-offs made
 
 - **Counter instead of a clock (D4, D17).** Two starts in the same millisecond still have a clear order, and tests stay stable.
   - Cost: no start time is stored.
   - Rejected: an injectable `Clock`.
+  - The start number stays inside the board and survives score updates. Rejected: a component of `Match`, which would expose it through the accessor, the constructor and `equals`.
 - **Names are stripped but case-sensitive (D11).** `" Spain"` and `"Spain"` cannot become two teams by accident, and the keys stay simple.
   - Null or blank names, or the same team on both sides, throw `IllegalArgumentException`.
   - Cost: `"Spain"` and `"spain"` are different teams.
   - Rejected: case-insensitive matching.
-- **Thread-safe with one lock (D14).** `InMemoryScoreBoard` is thread-safe: every operation runs under one private lock, so checking whether a team is playing and adding the match happen as one step. Simple and correct at this scale.
+- **Thread-safe with one lock (D14).** The board is thread-safe: every operation runs under one private lock, so checking whether a team is playing and adding the match happen as one step. Simple and correct at this scale.
   - Rejected: `synchronized` methods, because callers could lock the board from outside.
   - Rejected: `ConcurrentHashMap`, because it cannot make the check and the add one step.
+- **`ScoreBoard` is sealed (D16).** The implementation stays hidden, and new operations do not break callers.
+  - Cost: library users cannot write their own implementation, not even a test dummy.
 - **The summary is sorted on every read (D16).** With a handful of matches, O(n log n) is negligible.
   - Rejected: a sorted structure such as `TreeSet`. It breaks when the score of a match already inside it changes.
 

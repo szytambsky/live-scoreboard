@@ -38,6 +38,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
 - [ ] **6. Tie-break**
   - [ ] `should_put_latest_started_first_when_totals_equal`
   - [ ] `should_rank_rematch_as_latest_when_totals_equal`
+  - [ ] `should_keep_start_order_when_scores_are_updated_in_different_order`
 - [ ] **7. Acceptance**: the five-match scenario from section 2 of the plan
 - [ ] **8. Snapshot immutability**
   - [ ] `should_throw_when_caller_modifies_summary`
