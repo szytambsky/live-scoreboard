@@ -20,4 +20,11 @@ class ScoreBoardTest {
         assertThat(started).isEqualTo(new Match("Mexico", "Canada", 0, 0));
         assertThat(board.getSummary()).containsExactly(started);
     }
+
+    @Test
+    void should_strip_whitespace_when_team_name_is_padded() {
+        Match started = board.startMatch("  Mexico", "Canada  ");
+
+        assertThat(started).isEqualTo(new Match("Mexico", "Canada", 0, 0));
+    }
 }

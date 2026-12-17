@@ -9,7 +9,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_return_empty_summary_when_no_match_started`
 - [ ] **2. Start a match**
   - [x] `should_list_match_at_0_0_when_match_started`
-  - [ ] `should_strip_whitespace_when_team_name_is_padded`
+  - [x] `should_strip_whitespace_when_team_name_is_padded`
   - [ ] `should_throw_illegal_argument_when_starting_with_null_team_name`
   - [ ] `should_throw_illegal_argument_when_starting_with_blank_team_name`
   - [ ] `should_throw_illegal_argument_when_starting_with_same_team_on_both_sides`
