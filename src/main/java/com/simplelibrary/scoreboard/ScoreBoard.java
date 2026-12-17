@@ -12,5 +12,7 @@ public sealed interface ScoreBoard permits InMemoryScoreBoard {
 
     Match updateScore(String home, String away, int homeScore, int awayScore);
 
+    Match finishMatch(String home, String away);
+
     List<Match> getSummary();
 }

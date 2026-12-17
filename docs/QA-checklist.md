@@ -34,14 +34,15 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_throw_match_not_found_when_team_order_is_swapped`
   - [x] `should_update_only_that_match_when_it_was_not_started_first`
   - [x] `should_show_normalised_names_when_match_not_found`
-- [ ] **4. Finish a match**
-  - [ ] `should_remove_match_when_finished`
-  - [ ] `should_finish_match_when_name_has_different_case_or_padding`
-  - [ ] `should_throw_illegal_argument_when_finishing_with_null_team_name`
-  - [ ] `should_throw_illegal_argument_when_finishing_with_blank_team_name`
-  - [ ] `should_throw_illegal_argument_when_finishing_with_same_team_on_both_sides`
-  - [ ] `should_throw_match_not_found_when_finishing_unknown_match`
-  - [ ] `should_allow_rematch_when_previous_match_finished`
+- [x] **4. Finish a match**
+  - [x] `should_remove_match_when_finished`
+  - [x] `should_finish_match_when_name_has_different_case_or_padding`
+  - [x] `should_throw_illegal_argument_when_finishing_with_null_team_name`
+  - [x] `should_throw_illegal_argument_when_finishing_with_blank_team_name`
+  - [x] `should_throw_illegal_argument_when_finishing_with_same_team_on_both_sides`
+  - [x] `should_throw_match_not_found_when_finishing_unknown_match`
+  - [x] `should_throw_match_not_found_when_finishing_with_swapped_team_order`
+  - [x] `should_allow_rematch_when_previous_match_finished`
 - [ ] **5. Ordering by total score**
   - [ ] `should_order_by_total_score_when_totals_differ`
 - [ ] **6. Tie-break**

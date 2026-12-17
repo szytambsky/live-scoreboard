@@ -90,6 +90,7 @@ public sealed interface ScoreBoard permits InMemoryScoreBoard {
     static ScoreBoard inMemory() { return new InMemoryScoreBoard(); }
     Match startMatch(String home, String away);
     Match updateScore(String home, String away, int homeScore, int awayScore);
+    Match finishMatch(String home, String away);
     List<Match> getSummary();
     /* ... */
 }
@@ -177,6 +178,7 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
 - `should_throw_illegal_argument_when_finishing_with_blank_team_name` (D11)
 - `should_throw_illegal_argument_when_finishing_with_same_team_on_both_sides` (D11)
 - `should_throw_match_not_found_when_finishing_unknown_match` (D13)
+- `should_throw_match_not_found_when_finishing_with_swapped_team_order` (D10, D13)
 - `should_allow_rematch_when_previous_match_finished` (D21)
 
 **5. Ordering by total score**

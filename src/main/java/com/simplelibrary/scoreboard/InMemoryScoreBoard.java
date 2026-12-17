@@ -45,6 +45,12 @@ final class InMemoryScoreBoard implements ScoreBoard {
     }
 
     @Override
+    public Match finishMatch(String home, String away) {
+        Match wanted = new Match(home, away, 0, 0);
+        return matches.remove(indexOf(wanted));
+    }
+
+    @Override
     public List<Match> getSummary() {
         return List.copyOf(matches);
     }
