@@ -64,4 +64,16 @@ class FinishMatchTest {
             .isThrownBy(() -> board.finishMatch("Mexico", blank))
             .withMessage("Team names must not be blank");
     }
+
+    @Test
+    void should_throw_illegal_argument_when_finishing_with_same_team_on_both_sides() {
+        board.startMatch("Mexico", "Canada");
+
+        assertThatIllegalArgumentException()
+            .isThrownBy(() -> board.finishMatch("Mexico", "Mexico"))
+            .withMessage("A team cannot play against itself");
+        assertThatIllegalArgumentException()
+            .isThrownBy(() -> board.finishMatch("Mexico", " mexico "))
+            .withMessage("A team cannot play against itself");
+    }
 }
