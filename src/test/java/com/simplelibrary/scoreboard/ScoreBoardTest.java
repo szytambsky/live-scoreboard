@@ -4,6 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class ScoreBoardTest {
 
@@ -33,5 +35,12 @@ class ScoreBoardTest {
     void should_throw_illegal_argument_when_starting_with_null_team_name() {
         assertThatIllegalArgumentException().isThrownBy(() -> board.startMatch(null, "Canada"));
         assertThatIllegalArgumentException().isThrownBy(() -> board.startMatch("Mexico", null));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", "   "})
+    void should_throw_illegal_argument_when_starting_with_blank_team_name(String blank) {
+        assertThatIllegalArgumentException().isThrownBy(() -> board.startMatch(blank, "Canada"));
+        assertThatIllegalArgumentException().isThrownBy(() -> board.startMatch("Mexico", blank));
     }
 }

@@ -6,6 +6,9 @@ public record Match(String home, String away, int homeScore, int awayScore) {
         if (home == null || away == null) {
             throw new IllegalArgumentException("Team names must not be null");
         }
+        if (home.isBlank() || away.isBlank()) {
+            throw new IllegalArgumentException("Team names must not be blank");
+        }
         home = home.strip();
         away = away.strip();
     }
