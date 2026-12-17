@@ -1,6 +1,7 @@
 package com.simplelibrary.scoreboard;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 import org.junit.jupiter.api.Test;
 
@@ -26,5 +27,11 @@ class ScoreBoardTest {
         Match started = board.startMatch("  Mexico", "Canada  ");
 
         assertThat(started).isEqualTo(new Match("Mexico", "Canada", 0, 0));
+    }
+
+    @Test
+    void should_throw_illegal_argument_when_starting_with_null_team_name() {
+        assertThatIllegalArgumentException().isThrownBy(() -> board.startMatch(null, "Canada"));
+        assertThatIllegalArgumentException().isThrownBy(() -> board.startMatch("Mexico", null));
     }
 }
