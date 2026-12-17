@@ -2,7 +2,9 @@ package com.simplelibrary.scoreboard;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.simplelibrary.scoreboard.exceptions.MatchNotFoundException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -75,5 +77,19 @@ class FinishMatchTest {
         assertThatIllegalArgumentException()
             .isThrownBy(() -> board.finishMatch("Mexico", " mexico "))
             .withMessage("A team cannot play against itself");
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "Spain, Brazil",
+        "Mexico, Brazil",
+        "Brazil, Canada"
+    })
+    void should_throw_match_not_found_when_finishing_unknown_match(String home, String away) {
+        board.startMatch("Mexico", "Canada");
+
+        assertThatThrownBy(() -> board.finishMatch(home, away))
+            .isInstanceOf(MatchNotFoundException.class)
+            .hasMessage("No match in progress with home team " + home + " and away team " + away);
     }
 }

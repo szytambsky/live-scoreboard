@@ -40,7 +40,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_throw_illegal_argument_when_finishing_with_null_team_name`
   - [x] `should_throw_illegal_argument_when_finishing_with_blank_team_name`
   - [x] `should_throw_illegal_argument_when_finishing_with_same_team_on_both_sides`
-  - [ ] `should_throw_match_not_found_when_finishing_unknown_match`
+  - [x] `should_throw_match_not_found_when_finishing_unknown_match`
   - [ ] `should_allow_rematch_when_previous_match_finished`
 - [ ] **5. Ordering by total score**
   - [ ] `should_order_by_total_score_when_totals_differ`
