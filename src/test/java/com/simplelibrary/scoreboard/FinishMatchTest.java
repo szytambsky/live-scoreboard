@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class FinishMatchTest {
 
@@ -49,5 +50,18 @@ class FinishMatchTest {
         assertThatIllegalArgumentException()
             .isThrownBy(() -> board.finishMatch("Mexico", null))
             .withMessage("Team names must not be null");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", "   "})
+    void should_throw_illegal_argument_when_finishing_with_blank_team_name(String blank) {
+        board.startMatch("Mexico", "Canada");
+
+        assertThatIllegalArgumentException()
+            .isThrownBy(() -> board.finishMatch(blank, "Canada"))
+            .withMessage("Team names must not be blank");
+        assertThatIllegalArgumentException()
+            .isThrownBy(() -> board.finishMatch("Mexico", blank))
+            .withMessage("Team names must not be blank");
     }
 }
