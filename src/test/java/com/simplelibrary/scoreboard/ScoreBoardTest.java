@@ -70,4 +70,20 @@ class ScoreBoardTest {
                 .isInstanceOf(TeamAlreadyPlayingException.class)
             .hasMessage(playingTeam + " is already playing");
     }
+
+    @ParameterizedTest
+    @CsvSource({
+        "SPAIN, Brazil, Spain, Italy",
+        "SPAIN, Brazil, Italy, Spain",
+        "Brazil, SPAIN, Spain, Italy",
+        "Brazil, SPAIN, Italy, Spain"
+    })
+    void should_throw_team_already_playing_when_name_case_differs(
+        String startedHome, String startedAway, String home, String away) {
+        board.startMatch(startedHome, startedAway);
+
+        assertThatThrownBy(() -> board.startMatch(home, away))
+            .isInstanceOf(TeamAlreadyPlayingException.class)
+            .hasMessage("Spain is already playing");
+    }
 }

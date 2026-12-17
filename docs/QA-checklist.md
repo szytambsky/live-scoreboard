@@ -14,7 +14,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_throw_illegal_argument_when_starting_with_blank_team_name`
   - [x] `should_throw_illegal_argument_when_starting_with_same_team_on_both_sides`
   - [x] `should_throw_team_already_playing_when_either_team_is_in_progress`
-  - [ ] `should_throw_team_already_playing_when_name_case_differs`
+  - [x] `should_throw_team_already_playing_when_name_case_differs`
   - [ ] `should_throw_illegal_argument_when_team_names_differ_only_in_case`
   - [ ] `should_collapse_spaces_when_team_name_has_extra_spaces_inside`
   - [ ] `should_capitalise_team_names_when_match_started`
