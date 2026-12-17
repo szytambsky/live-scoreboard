@@ -260,4 +260,15 @@ class ScoreBoardTest {
         assertThat(updated).isEqualTo(new Match("Mexico", "Canada", homeScore, awayScore));
         assertThat(board.getSummary()).containsExactly(updated);
     }
+
+    @Test
+    void should_leave_match_unchanged_when_score_is_the_same() {
+        board.startMatch("Mexico", "Canada");
+        Match first = board.updateScore("Mexico", "Canada", 0, 5);
+
+        Match second = board.updateScore("Mexico", "Canada", 0, 5);
+
+        assertThat(second).isEqualTo(first);
+        assertThat(board.getSummary()).containsExactly(first);
+    }
 }
