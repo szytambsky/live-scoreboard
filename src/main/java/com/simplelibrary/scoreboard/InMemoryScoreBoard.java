@@ -30,14 +30,18 @@ final class InMemoryScoreBoard implements ScoreBoard {
     @Override
     public Match updateScore(String home, String away, int homeScore, int awayScore) {
         Match updated = new Match(home, away, homeScore, awayScore);
+        matches.set(indexOf(updated), updated);
+        return updated;
+    }
+
+    private int indexOf(Match wanted) {
         for (int i = 0; i < matches.size(); i++) {
             Match match = matches.get(i);
-            if (match.home().equals(updated.home()) && match.away().equals(updated.away())) {
-                matches.set(i, updated);
-                return updated;
+            if (match.home().equals(wanted.home()) && match.away().equals(wanted.away())) {
+                return i;
             }
         }
-        throw new MatchNotFoundException(updated.home(), updated.away());
+        throw new MatchNotFoundException(wanted.home(), wanted.away());
     }
 
     @Override
