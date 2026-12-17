@@ -3,7 +3,7 @@
 A small Java library that keeps the scores of football matches while they are being played.
 You can start a match, update its score, finish it, and get a sorted summary of the matches in progress.
 
-> **Status:** the build is set up, there is no production code yet. Progress: [QA checklist](docs/QA-checklist.md).
+> **Status:** in progress. You can start a match and get the summary; the rest of this page describes the planned behaviour. Progress: [QA checklist](docs/QA-checklist.md).
 
 ## Build and test
 
@@ -18,7 +18,13 @@ Later runs use the local cache. CI runs the same command on JDK 25.
 
 ## Usage
 
-**TODO**
+```java
+ScoreBoard board = ScoreBoard.inMemory();
+
+Match started = board.startMatch("Mexico", "Canada"); // starts at 0-0
+
+List<Match> summary = board.getSummary(); // contains the started match
+```
 
 ## Assumptions
 
@@ -58,6 +64,9 @@ D-numbers refer to the [plan](docs/plan.md#3-decisions).
   - Cost: library users cannot write their own implementation, not even a test dummy.
 - **The summary is sorted on every read (D16).** With a handful of matches, O(n log n) is negligible.
   - Rejected: a sorted structure such as `TreeSet`. It breaks when the score of a match already inside it changes.
+- **The summary becomes a snapshot before it is sorted (D5).** Sorting will probably return an unmodifiable copy anyway, so tests written after it would pass right away and prove nothing new. Written first, they fail first.
+  - Cost: the copying code may be replaced when sorting is added.
+  - Rejected: testing the snapshot after sorting.
 
 ## Additional operation
 
