@@ -10,13 +10,17 @@ import java.util.List;
 final class InMemoryScoreBoard implements ScoreBoard {
 
     private static final Comparator<Entry> SUMMARY_ORDER =
-        Comparator.comparingInt((Entry entry) -> totalScore(entry.match())).reversed()
+        Comparator.comparingInt(Entry::totalScore).reversed()
             .thenComparing(Comparator.comparingLong(Entry::startNumber).reversed());
 
     private final List<Entry> entries = new ArrayList<>();
     private long nextStartNumber;
 
     private record Entry(Match match, long startNumber) {
+
+        int totalScore() {
+            return match.homeScore() + match.awayScore();
+        }
     }
 
     @Override
@@ -67,9 +71,5 @@ final class InMemoryScoreBoard implements ScoreBoard {
             .sorted(SUMMARY_ORDER)
             .map(Entry::match)
             .toList();
-    }
-
-    private static int totalScore(Match match) {
-        return match.homeScore() + match.awayScore();
     }
 }
