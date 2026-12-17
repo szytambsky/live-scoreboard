@@ -19,4 +19,13 @@ class SummaryOrderTest {
 
         assertThat(board.getSummary()).containsExactly(high, middle, low);
     }
+
+    @Test
+    void should_put_latest_started_first_when_totals_equal() {
+        Match first = board.startMatch("Mexico", "Canada");
+        Match second = board.startMatch("Spain", "Brazil");
+        Match third = board.startMatch("Germany", "France");
+
+        assertThat(board.getSummary()).containsExactly(third, second, first);
+    }
 }

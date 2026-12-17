@@ -3,7 +3,7 @@
 A small Java library that keeps the scores of football matches while they are being played.
 You can start a match, update its score, finish it, and get a sorted summary of the matches in progress.
 
-> **Status:** in progress. You can start a match, update its score, finish it and get the summary. Not built yet: sorting with start numbers, and thread safety; this page already describes them. Progress: [QA checklist](docs/QA-checklist.md).
+> **Status:** in progress. You can start a match, update its score, finish it and get the sorted summary. Not built yet: thread safety; this page already describes it. Progress: [QA checklist](docs/QA-checklist.md).
 
 ## Build and test
 

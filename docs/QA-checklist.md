@@ -43,10 +43,10 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_throw_match_not_found_when_finishing_unknown_match`
   - [x] `should_throw_match_not_found_when_finishing_with_swapped_team_order`
   - [x] `should_allow_rematch_when_previous_match_finished`
-- [ ] **5. Ordering by total score**
-  - [ ] `should_order_by_total_score_when_totals_differ`
+- [x] **5. Ordering by total score**
+  - [x] `should_order_by_total_score_when_totals_differ`
 - [ ] **6. Tie-break**
-  - [ ] `should_put_latest_started_first_when_totals_equal`
+  - [x] `should_put_latest_started_first_when_totals_equal`
   - [ ] `should_rank_rematch_as_latest_when_totals_equal`
   - [ ] `should_keep_start_order_when_scores_are_updated_in_different_order`
 - [ ] **7. Acceptance**: the five-match scenario from section 2 of the plan
