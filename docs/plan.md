@@ -59,7 +59,7 @@ All entries are Decided (Owner: me).
 | ID | Decision |
 |----|----------|
 | D1 | Java 25 LTS + Maven Wrapper. |
-| D2 | TDD (Red, Green, Refactor). Commit per Green (test + implementation together) and per Refactor; never per Red, so `main` always builds. Trade-off: Red steps are not visible in history, and the history only stays meaningful if squash merges are avoided (see D7). The fifth operation lands as one `feat` commit (tests + implementation together, one Green), on its own branch and pull request; any refactor is a separate commit. One-time exception: the first two tests, `should_return_empty_summary_when_no_match_started` and `should_list_match_at_0_0_when_match_started`, share one commit. After the first test alone, `Match` exists as the summary's element type but no test covers it, so the D3 thresholds fail. Each test still gets its own Red and Green. |
+| D2 | TDD (Red, Green, Refactor). Commit per Green (test + implementation together) and per Refactor; never per Red, so `main` always builds. Trade-off: Red steps are not visible in history, and the history only stays meaningful if squash merges are avoided (see D7). The fifth operation lands as one `feat` commit (tests + implementation together, one Green), on its own branch and pull request; any refactor is a separate commit. One-time exception: the first two tests, `should_return_empty_summary_when_no_match_started` and `should_list_match_at_0_0_when_match_started`, share one commit. After the first test alone, `Match` exists as the summary's element type but no test covers it, so the D3 thresholds fail. Each test still gets its own Red and Green. Exception for steps 3 and 4: a test that guards behaviour which already exists has no Red. It is committed on its own as `test:`, after a scratch copy shows that it can fail. |
 | D3 | No runtime dependencies; test-only JUnit 6 + AssertJ. JaCoCo coverage: 80% for the entire project, 90% for the core classes `InMemoryScoreBoard` and `Match`. Both thresholds apply to the LINE and the BRANCH counter. |
 | D4 | Start order comes from a monotonic sequence counter, not the clock. Rationale: two starts in the same millisecond would give a random order and unstable tests. Alternative: injectable `Clock`/`Instant`. To be included in "Trade-offs made" in `README.md`. The start number is stored in a private entry inside `InMemoryScoreBoard`, next to the `Match`; it is not part of the public API. Updating the score preserves it. Alternative: a component of `Match`, which would expose it through the accessor, the constructor and `equals`. |
 | D5 | Summary returns an immutable snapshot. Rationale: the caller cannot corrupt the board's state, and later changes do not affect a list already returned. Alternative: a live view or a defensive copy of mutable objects. |
@@ -89,6 +89,7 @@ API shape (D4, D11, D16, D22):
 public sealed interface ScoreBoard permits InMemoryScoreBoard {
     static ScoreBoard inMemory() { return new InMemoryScoreBoard(); }
     Match startMatch(String home, String away);
+    Match updateScore(String home, String away, int homeScore, int awayScore);
     List<Match> getSummary();
     /* ... */
 }
@@ -166,6 +167,8 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
 - `should_leave_match_unchanged_when_score_is_the_same` (D15)
 - `should_throw_match_not_found_when_updating_unknown_match` (D13)
 - `should_throw_match_not_found_when_team_order_is_swapped` (D10, D13)
+- `should_update_only_that_match_when_it_was_not_started_first` (D10)
+- `should_show_normalised_names_when_match_not_found` (D11, D13)
 
 **4. Finish a match**
 - `should_remove_match_when_finished`

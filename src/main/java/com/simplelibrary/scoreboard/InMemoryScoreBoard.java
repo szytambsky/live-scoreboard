@@ -1,5 +1,6 @@
 package com.simplelibrary.scoreboard;
 
+import com.simplelibrary.scoreboard.exceptions.MatchNotFoundException;
 import com.simplelibrary.scoreboard.exceptions.TeamAlreadyPlayingException;
 
 import java.util.ArrayList;
@@ -24,6 +25,23 @@ final class InMemoryScoreBoard implements ScoreBoard {
                 throw new TeamAlreadyPlayingException(team);
             }
         }
+    }
+
+    @Override
+    public Match updateScore(String home, String away, int homeScore, int awayScore) {
+        Match updated = new Match(home, away, homeScore, awayScore);
+        matches.set(indexOf(updated), updated);
+        return updated;
+    }
+
+    private int indexOf(Match wanted) {
+        for (int i = 0; i < matches.size(); i++) {
+            Match match = matches.get(i);
+            if (match.home().equals(wanted.home()) && match.away().equals(wanted.away())) {
+                return i;
+            }
+        }
+        throw new MatchNotFoundException(wanted.home(), wanted.away());
     }
 
     @Override

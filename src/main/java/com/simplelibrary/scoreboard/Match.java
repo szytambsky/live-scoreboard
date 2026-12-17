@@ -20,6 +20,9 @@ public record Match(String home, String away, int homeScore, int awayScore) {
         if (home.equals(away)) {
             throw new IllegalArgumentException("A team cannot play against itself");
         }
+        if (homeScore < 0 || awayScore < 0) {
+            throw new IllegalArgumentException("Scores must not be negative");
+        }
     }
 
     private static String normalise(String name) {

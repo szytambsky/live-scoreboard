@@ -21,17 +21,19 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_format_match_like_brief_when_converted_to_string`
   - [x] `should_throw_when_caller_modifies_summary`
   - [x] `should_keep_returned_summary_unchanged_when_board_changes_later`
-- [ ] **3. Update the score**
-  - [ ] `should_show_new_score_when_score_updated`
-  - [ ] `should_update_match_when_name_has_different_case_or_padding`
-  - [ ] `should_throw_illegal_argument_when_score_is_negative`
-  - [ ] `should_throw_illegal_argument_when_updating_with_null_team_name`
-  - [ ] `should_throw_illegal_argument_when_updating_with_blank_team_name`
-  - [ ] `should_throw_illegal_argument_when_updating_with_same_team_on_both_sides`
-  - [ ] `should_accept_update_when_score_decreases`
-  - [ ] `should_leave_match_unchanged_when_score_is_the_same`
-  - [ ] `should_throw_match_not_found_when_updating_unknown_match`
-  - [ ] `should_throw_match_not_found_when_team_order_is_swapped`
+- [x] **3. Update the score**
+  - [x] `should_show_new_score_when_score_updated`
+  - [x] `should_update_match_when_name_has_different_case_or_padding`
+  - [x] `should_throw_illegal_argument_when_score_is_negative`
+  - [x] `should_throw_illegal_argument_when_updating_with_null_team_name`
+  - [x] `should_throw_illegal_argument_when_updating_with_blank_team_name`
+  - [x] `should_throw_illegal_argument_when_updating_with_same_team_on_both_sides`
+  - [x] `should_accept_update_when_score_decreases`
+  - [x] `should_leave_match_unchanged_when_score_is_the_same`
+  - [x] `should_throw_match_not_found_when_updating_unknown_match`
+  - [x] `should_throw_match_not_found_when_team_order_is_swapped`
+  - [x] `should_update_only_that_match_when_it_was_not_started_first`
+  - [x] `should_show_normalised_names_when_match_not_found`
 - [ ] **4. Finish a match**
   - [ ] `should_remove_match_when_finished`
   - [ ] `should_finish_match_when_name_has_different_case_or_padding`
