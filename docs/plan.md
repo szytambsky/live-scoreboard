@@ -191,7 +191,7 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
   update B first, then A to the same total; B stays on top.
 
 **7. Acceptance**
-- The five-match scenario from section 2.
+- `should_order_summary_like_brief_when_five_matches_played`: the five-match scenario from section 2.
 
 **8. Snapshot immutability**
 - Both D5 tests moved to the end of step 2. Sorting in step 5 will probably return an unmodifiable copy, so here they

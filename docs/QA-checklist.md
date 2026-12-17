@@ -45,11 +45,12 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_allow_rematch_when_previous_match_finished`
 - [x] **5. Ordering by total score**
   - [x] `should_order_by_total_score_when_totals_differ`
-- [ ] **6. Tie-break**
+- [x] **6. Tie-break**
   - [x] `should_put_latest_started_first_when_totals_equal`
   - [x] `should_rank_rematch_as_latest_when_totals_equal`
   - [x] `should_keep_start_order_when_scores_are_updated_in_different_order`
 - [ ] **7. Acceptance**: the five-match scenario from section 2 of the plan
+  - [ ] `should_order_summary_like_brief_when_five_matches_played`
 - [ ] **8. Snapshot immutability**: both tests moved to the end of step 2
 - [ ] **9. Concurrency**
   - [ ] `should_keep_all_updates_consistent_when_called_from_many_threads`
