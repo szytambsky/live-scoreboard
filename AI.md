@@ -47,6 +47,13 @@
 - **Result:** D4, D16 and D22 updated in the [plan](docs/plan.md), and one new tie-break test in step 6.
 - **My changes:** kept the interface but sealed it, asked for its cost to be documented, and put the start number in a private entry.
 
+#### 6. Start a match ([export](docs/ai/session-06-start-match.md))
+
+- **Goal:** the first working feature: start a match and see it in the summary.
+- **Key prompt:** "If a new test passes right away, stop and let me know. Don't break the code just to force a Red result."
+- **Result:** the first two tests and the code behind them, plus a one-time D2 exception and a new test order in the [plan](docs/plan.md).
+- **My changes:** made the code commits myself, moved the board into a shared test field, and split step 2 into two pull requests.
+
 #### Without an export
 
 - **README and AI.md:** one page each, with TODO instead of guesses. I approved the outline first, wrote the reasons for D11, D14 and D16, and replaced synchronised methods with one private lock (D14).
@@ -76,3 +83,5 @@ Where I overrode the AI:
 | Pushing `main` after a commit | No push to `main` without asking me |
 | Smoke test that checks the Java version | A plain smoke test, `should_run_tests_when_build_starts` |
 | The `codebase-design` skill flagged the interface with a single implementation | Kept the interface, but made it sealed with a hidden implementation (D16) |
+| Snapshot tests left in step 8, after sorting | Moved to the end of step 2, so they can fail first (D5) |
+| A new board created inside every test | One `private final` board field; JUnit still gives each test a fresh board |
