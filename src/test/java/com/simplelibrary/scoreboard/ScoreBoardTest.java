@@ -291,4 +291,13 @@ class ScoreBoardTest {
         assertThat(updated).isEqualTo(new Match("Spain", "Brazil", 10, 2));
         assertThat(board.getSummary()).containsExactly(first, updated);
     }
+
+    @Test
+    void should_show_normalised_names_when_match_not_found() {
+        board.startMatch("Mexico", "Canada");
+
+        assertThatThrownBy(() -> board.updateScore(" spain ", "BRAZIL", 10, 2))
+            .isInstanceOf(MatchNotFoundException.class)
+            .hasMessage("No match in progress with home team Spain and away team Brazil");
+    }
 }
