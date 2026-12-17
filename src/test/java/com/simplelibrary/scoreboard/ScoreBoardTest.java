@@ -144,4 +144,14 @@ class ScoreBoardTest {
         assertThatThrownBy(() -> summary.remove(started))
             .isInstanceOf(UnsupportedOperationException.class);
     }
+
+    @Test
+    void should_keep_returned_summary_unchanged_when_board_changes_later() {
+        Match first = board.startMatch("Mexico", "Canada");
+        List<Match> summary = board.getSummary();
+
+        board.startMatch("Spain", "Brazil");
+
+        assertThat(summary).containsExactly(first);
+    }
 }

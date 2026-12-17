@@ -3,7 +3,6 @@ package com.simplelibrary.scoreboard;
 import com.simplelibrary.scoreboard.exceptions.TeamAlreadyPlayingException;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 final class InMemoryScoreBoard implements ScoreBoard {
@@ -29,6 +28,6 @@ final class InMemoryScoreBoard implements ScoreBoard {
 
     @Override
     public List<Match> getSummary() {
-        return Collections.unmodifiableList(matches);
+        return List.copyOf(matches);
     }
 }
