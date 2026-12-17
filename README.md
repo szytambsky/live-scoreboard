@@ -22,6 +22,7 @@ Later runs use the local cache. CI runs the same command on JDK 25.
 ScoreBoard board = ScoreBoard.inMemory();
 
 Match started = board.startMatch("Mexico", "Canada"); // starts at 0-0
+System.out.println(started); // Mexico 0 – Canada 0
 
 List<Match> summary = board.getSummary(); // contains the started match
 ```

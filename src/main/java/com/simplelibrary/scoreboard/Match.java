@@ -6,6 +6,7 @@ import java.util.regex.Pattern;
 public record Match(String home, String away, int homeScore, int awayScore) {
 
     private static final Pattern WORD_START = Pattern.compile("(?:^|[ -])\\p{L}");
+    private static final String SEPARATOR = " \u2013 ";
 
     public Match {
         if (home == null || away == null) {
@@ -25,5 +26,10 @@ public record Match(String home, String away, int homeScore, int awayScore) {
         String lowerCase = name.strip().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
         return WORD_START.matcher(lowerCase)
             .replaceAll(start -> start.group().toUpperCase(Locale.ROOT));
+    }
+
+    @Override
+    public String toString() {
+        return home + " " + homeScore + SEPARATOR + away + " " + awayScore;
     }
 }
