@@ -89,6 +89,7 @@ API shape (D4, D11, D16, D22):
 public sealed interface ScoreBoard permits InMemoryScoreBoard {
     static ScoreBoard inMemory() { return new InMemoryScoreBoard(); }
     Match startMatch(String home, String away);
+    List<Match> getSummary();
     /* ... */
 }
 public record Match(String home, String away, int homeScore, int awayScore) { /* ... */ }
@@ -137,11 +138,11 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
 **2. Start a match**
 - `should_list_match_at_0_0_when_match_started`
 - `should_strip_whitespace_when_team_name_is_padded` (D11)
-- `should_treat_teams_as_different_when_name_case_differs` (D11)
 - `should_throw_illegal_argument_when_starting_with_null_team_name` (D11)
 - `should_throw_illegal_argument_when_starting_with_blank_team_name` (D11)
 - `should_throw_illegal_argument_when_starting_with_same_team_on_both_sides` (D11)
 - `should_throw_team_already_playing_when_either_team_is_in_progress` (D9)
+- `should_treat_teams_as_different_when_name_case_differs` (D11)
 - `should_format_match_like_brief_when_converted_to_string` (D16)
 
 **3. Update the score**

@@ -10,11 +10,11 @@ Tracks progress and acceptance checks for `docs/plan.md`.
 - [ ] **2. Start a match**
   - [ ] `should_list_match_at_0_0_when_match_started`
   - [ ] `should_strip_whitespace_when_team_name_is_padded`
-  - [ ] `should_treat_teams_as_different_when_name_case_differs`
   - [ ] `should_throw_illegal_argument_when_starting_with_null_team_name`
   - [ ] `should_throw_illegal_argument_when_starting_with_blank_team_name`
   - [ ] `should_throw_illegal_argument_when_starting_with_same_team_on_both_sides`
   - [ ] `should_throw_team_already_playing_when_either_team_is_in_progress`
+  - [ ] `should_treat_teams_as_different_when_name_case_differs`
   - [ ] `should_format_match_like_brief_when_converted_to_string`
 - [ ] **3. Update the score**
   - [ ] `should_show_new_score_when_score_updated`
