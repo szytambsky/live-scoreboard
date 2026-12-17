@@ -97,4 +97,12 @@ class ScoreBoardTest {
             .isThrownBy(() -> board.startMatch(home, away))
             .withMessage("A team cannot play against itself");
     }
+
+    @Test
+    void should_collapse_spaces_when_team_name_has_extra_spaces_inside() {
+        Match started = board.startMatch("South  Korea", "Costa   Rica");
+
+        assertThat(started.home()).isEqualTo("South Korea");
+        assertThat(started.away()).isEqualTo("Costa Rica");
+    }
 }
