@@ -105,4 +105,19 @@ class ScoreBoardTest {
         assertThat(started.home()).isEqualTo("South Korea");
         assertThat(started.away()).isEqualTo("Costa Rica");
     }
+
+    @ParameterizedTest
+    @CsvSource({
+        "spain, guinea-bissau, Spain, Guinea-Bissau",
+        "guinea-bissau, spain, Guinea-Bissau, Spain",
+        "SPAIN, south korea, Spain, South Korea",
+        "south korea, SPAIN, South Korea, Spain"
+    })
+    void should_capitalise_team_names_when_match_started(
+        String home, String away, String expectedHome, String expectedAway) {
+        Match started = board.startMatch(home, away);
+
+        assertThat(started.home()).isEqualTo(expectedHome);
+        assertThat(started.away()).isEqualTo(expectedAway);
+    }
 }

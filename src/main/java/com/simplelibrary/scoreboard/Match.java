@@ -1,6 +1,11 @@
 package com.simplelibrary.scoreboard;
 
+import java.util.Locale;
+import java.util.regex.Pattern;
+
 public record Match(String home, String away, int homeScore, int awayScore) {
+
+    private static final Pattern WORD_START = Pattern.compile("(?:^|[ -])\\p{L}");
 
     public Match {
         if (home == null || away == null) {
@@ -9,10 +14,16 @@ public record Match(String home, String away, int homeScore, int awayScore) {
         if (home.isBlank() || away.isBlank()) {
             throw new IllegalArgumentException("Team names must not be blank");
         }
-        home = home.strip().replaceAll("\\s+", " ");
-        away = away.strip().replaceAll("\\s+", " ");
+        home = normalise(home);
+        away = normalise(away);
         if (home.equalsIgnoreCase(away)) {
             throw new IllegalArgumentException("A team cannot play against itself");
         }
+    }
+
+    private static String normalise(String name) {
+        String lowerCase = name.strip().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
+        return WORD_START.matcher(lowerCase)
+            .replaceAll(start -> start.group().toUpperCase(Locale.ROOT));
     }
 }
