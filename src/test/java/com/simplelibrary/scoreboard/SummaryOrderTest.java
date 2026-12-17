@@ -28,4 +28,15 @@ class SummaryOrderTest {
 
         assertThat(board.getSummary()).containsExactly(third, second, first);
     }
+
+    @Test
+    void should_rank_rematch_as_latest_when_totals_equal() {
+        board.startMatch("Mexico", "Canada");
+        Match other = board.startMatch("Spain", "Brazil");
+        board.finishMatch("Mexico", "Canada");
+
+        Match rematch = board.startMatch("Mexico", "Canada");
+
+        assertThat(board.getSummary()).containsExactly(rematch, other);
+    }
 }

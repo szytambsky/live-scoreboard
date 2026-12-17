@@ -47,7 +47,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_order_by_total_score_when_totals_differ`
 - [ ] **6. Tie-break**
   - [x] `should_put_latest_started_first_when_totals_equal`
-  - [ ] `should_rank_rematch_as_latest_when_totals_equal`
+  - [x] `should_rank_rematch_as_latest_when_totals_equal`
   - [ ] `should_keep_start_order_when_scores_are_updated_in_different_order`
 - [ ] **7. Acceptance**: the five-match scenario from section 2 of the plan
 - [ ] **8. Snapshot immutability**: both tests moved to the end of step 2
