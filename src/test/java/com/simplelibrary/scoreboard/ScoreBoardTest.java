@@ -86,4 +86,15 @@ class ScoreBoardTest {
             .isInstanceOf(TeamAlreadyPlayingException.class)
             .hasMessage("Spain is already playing");
     }
+
+    @ParameterizedTest
+    @CsvSource({
+        "Spain, SPAIN",
+        "SPAIN, Spain"
+    })
+    void should_throw_illegal_argument_when_team_names_differ_only_in_case(String home, String away) {
+        assertThatIllegalArgumentException()
+            .isThrownBy(() -> board.startMatch(home, away))
+            .withMessage("A team cannot play against itself");
+    }
 }
