@@ -3,7 +3,7 @@
 A small Java library that keeps the scores of football matches while they are being played.
 You can start a match, update its score, finish it, and get a sorted summary of the matches in progress.
 
-> **Status:** in progress. You can start a match, update its score and get the summary; the rest of this page describes the planned behaviour. Progress: [QA checklist](docs/QA-checklist.md).
+> **Status:** in progress. You can start a match, update its score and get the summary. Not built yet: finishing a match, sorting and thread safety; this page already describes them. Progress: [QA checklist](docs/QA-checklist.md).
 
 ## Build and test
 
@@ -43,7 +43,7 @@ D-numbers refer to the [plan](docs/plan.md#3-decisions).
 | D5 | The summary is an immutable snapshot | Callers cannot corrupt the board, and later changes do not affect a list already returned | Live view; defensive copy of mutable objects |
 | D9 | A start fails if either team is already playing | A team cannot play two matches at once; this also blocks duplicate matches | Blocking only the identical pair; allowing it |
 | D10 | A match is the ordered pair (home, away); a swapped order is a different match | Same as the brief's example | Unordered pair; generated ID |
-| D12 | A score can go down, but never below zero | VAR can cancel a goal | Forbidding decreases |
+| D12 | A score can go down, but a negative score throws `IllegalArgumentException` | VAR can cancel a goal | Forbidding decreases |
 | D13 | An unknown match throws `MatchNotFoundException` | No silent errors | Ignoring it; returning a boolean or `Optional` |
 | D15 | Updating to the same score changes nothing | Updates are idempotent | Throwing an error |
 | D16 | `Match` is a record; a score change creates a new object | Immutable, with `equals`/`hashCode` for free | – |
