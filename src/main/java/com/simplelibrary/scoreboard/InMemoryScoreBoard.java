@@ -21,6 +21,10 @@ final class InMemoryScoreBoard implements ScoreBoard {
         int totalScore() {
             return match.homeScore() + match.awayScore();
         }
+
+        Entry withMatch(Match updated) {
+            return new Entry(updated, startNumber);
+        }
     }
 
     @Override
@@ -45,7 +49,7 @@ final class InMemoryScoreBoard implements ScoreBoard {
     public Match updateScore(String home, String away, int homeScore, int awayScore) {
         Match updated = new Match(home, away, homeScore, awayScore);
         int index = indexOf(updated);
-        entries.set(index, new Entry(updated, entries.get(index).startNumber()));
+        entries.set(index, entries.get(index).withMatch(updated));
         return updated;
     }
 
