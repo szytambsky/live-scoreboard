@@ -13,7 +13,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_throw_illegal_argument_when_starting_with_null_team_name`
   - [x] `should_throw_illegal_argument_when_starting_with_blank_team_name`
   - [x] `should_throw_illegal_argument_when_starting_with_same_team_on_both_sides`
-  - [ ] `should_throw_team_already_playing_when_either_team_is_in_progress`
+  - [x] `should_throw_team_already_playing_when_either_team_is_in_progress`
   - [ ] `should_treat_teams_as_different_when_name_case_differs`
   - [ ] `should_format_match_like_brief_when_converted_to_string`
   - [ ] `should_throw_when_caller_modifies_summary`

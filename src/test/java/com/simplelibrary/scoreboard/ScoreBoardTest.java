@@ -2,9 +2,12 @@ package com.simplelibrary.scoreboard;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.simplelibrary.scoreboard.exceptions.TeamAlreadyPlayingException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 class ScoreBoardTest {
@@ -48,5 +51,23 @@ class ScoreBoardTest {
     void should_throw_illegal_argument_when_starting_with_same_team_on_both_sides() {
         assertThatIllegalArgumentException().isThrownBy(() -> board.startMatch("Mexico", "Mexico"));
         assertThatIllegalArgumentException().isThrownBy(() -> board.startMatch("Mexico", " Mexico "));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "Mexico, Brazil, Mexico",
+        "Brazil, Mexico, Mexico",
+        "Canada, Brazil, Canada",
+        "Brazil, Canada, Canada",
+        "' Mexico ', Brazil, Mexico",
+        "Brazil, ' Canada ', Canada"
+    })
+    void should_throw_team_already_playing_when_either_team_is_in_progress(
+        String home, String away, String playingTeam) {
+        board.startMatch("Mexico", "Canada");
+
+        assertThatThrownBy(() -> board.startMatch(home, away))
+                .isInstanceOf(TeamAlreadyPlayingException.class)
+            .hasMessage(playingTeam + " is already playing");
     }
 }
