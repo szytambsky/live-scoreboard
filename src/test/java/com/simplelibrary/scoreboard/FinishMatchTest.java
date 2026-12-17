@@ -94,6 +94,16 @@ class FinishMatchTest {
     }
 
     @Test
+    void should_throw_match_not_found_when_finishing_with_swapped_team_order() {
+        Match started = board.startMatch("Mexico", "Canada");
+
+        assertThatThrownBy(() -> board.finishMatch("Canada", "Mexico"))
+            .isInstanceOf(MatchNotFoundException.class)
+            .hasMessage("No match in progress with home team Canada and away team Mexico");
+        assertThat(board.getSummary()).containsExactly(started);
+    }
+
+    @Test
     void should_allow_rematch_when_previous_match_finished() {
         board.startMatch("Mexico", "Canada");
         board.updateScore("Mexico", "Canada", 0, 5);
