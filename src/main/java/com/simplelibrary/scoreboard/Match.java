@@ -17,7 +17,7 @@ public record Match(String home, String away, int homeScore, int awayScore) {
         }
         home = normalise(home);
         away = normalise(away);
-        if (home.equalsIgnoreCase(away)) {
+        if (home.equals(away)) {
             throw new IllegalArgumentException("A team cannot play against itself");
         }
     }

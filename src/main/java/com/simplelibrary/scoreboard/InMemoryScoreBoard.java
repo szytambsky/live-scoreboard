@@ -20,7 +20,7 @@ final class InMemoryScoreBoard implements ScoreBoard {
 
     private void requireNotPlaying(String team) {
         for (Match match : matches) {
-            if (match.home().equalsIgnoreCase(team) || match.away().equalsIgnoreCase(team)) {
+            if (match.home().equals(team) || match.away().equals(team)) {
                 throw new TeamAlreadyPlayingException(team);
             }
         }
