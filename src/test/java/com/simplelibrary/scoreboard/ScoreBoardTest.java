@@ -180,4 +180,17 @@ class ScoreBoardTest {
 
         assertThat(board.getSummary()).containsExactly(new Match("Mexico", "Canada", 0, 5));
     }
+
+    @ParameterizedTest
+    @CsvSource({
+        "-1, 0",
+        "0, -1"
+    })
+    void should_throw_illegal_argument_when_score_is_negative(int homeScore, int awayScore) {
+        board.startMatch("Mexico", "Canada");
+
+        assertThatIllegalArgumentException()
+            .isThrownBy(() -> board.updateScore("Mexico", "Canada", homeScore, awayScore))
+            .withMessage("Scores must not be negative");
+    }
 }
