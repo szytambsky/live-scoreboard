@@ -26,6 +26,13 @@ final class InMemoryScoreBoard implements ScoreBoard {
         Entry withMatch(Match updated) {
             return new Entry(updated, startNumber);
         }
+
+        Entry withGoal(Side side) {
+            return withMatch(switch (side) {
+                case HOME -> new Match(match.home(), match.away(), match.homeScore() + 1, match.awayScore());
+                case AWAY -> new Match(match.home(), match.away(), match.homeScore(), match.awayScore() + 1);
+            });
+        }
     }
 
     @Override
@@ -84,14 +91,9 @@ final class InMemoryScoreBoard implements ScoreBoard {
         }
         synchronized (lock) {
             int index = indexOf(wanted);
-            Entry entry = entries.get(index);
-            Match current = entry.match();
-            Match scored = switch (side) {
-                case HOME -> new Match(current.home(), current.away(), current.homeScore() + 1, current.awayScore());
-                case AWAY -> new Match(current.home(), current.away(), current.homeScore(), current.awayScore() + 1);
-            };
-            entries.set(index, entry.withMatch(scored));
-            return scored;
+            Entry scored = entries.get(index).withGoal(side);
+            entries.set(index, scored);
+            return scored.match();
         }
     }
 
