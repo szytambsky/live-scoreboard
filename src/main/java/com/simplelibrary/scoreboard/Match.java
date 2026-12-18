@@ -3,11 +3,26 @@ package com.simplelibrary.scoreboard;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
+/**
+ * An immutable snapshot of one match.
+ *
+ * @param home the home team, normalised
+ * @param away the away team, normalised
+ * @param homeScore the home score
+ * @param awayScore the away score
+ */
 public record Match(String home, String away, int homeScore, int awayScore) {
 
     private static final Pattern WORD_START = Pattern.compile("(?:^|[ -])\\p{L}");
     private static final String SEPARATOR = " \u2013 ";
 
+    /**
+     * Validates the scores and normalises the team names: whitespace is stripped and collapsed, and each word
+     * (after a space or a hyphen) is capitalised, so {@code " spain "} becomes {@code "Spain"}.
+     *
+     * @throws IllegalArgumentException if a name is null or blank, both names are the same team, or a score is
+     *     negative
+     */
     public Match {
         if (home == null || away == null) {
             throw new IllegalArgumentException("Team names must not be null");
@@ -31,6 +46,9 @@ public record Match(String home, String away, int homeScore, int awayScore) {
             .replaceAll(start -> start.group().toUpperCase(Locale.ROOT));
     }
 
+    /**
+     * Formats the match with an en dash, e.g. {@code Uruguay 6 – Italy 6}.
+     */
     @Override
     public String toString() {
         return home + " " + homeScore + SEPARATOR + away + " " + awayScore;
