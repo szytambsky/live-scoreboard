@@ -38,7 +38,11 @@ Match finished = board.finishMatch("Mexico", "Canada"); // removes it and return
 
 ## Assumptions
 
-Out of scope: persistence, network/API, UI, real-time feeds, player or event data.
+- Out of scope: persistence, network/API, UI, real-time feeds, player or event data.
+- A team plays one match at a time; starting a second match with it fails (D9).
+- A match is the ordered pair (home, away): `Mexico – Canada` and `Canada – Mexico` are different matches (D10).
+- A score can go down (VAR), but never below zero (D12).
+- A team can play again once its match has finished (D21).
 
 ## Reasoning
 

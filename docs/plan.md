@@ -238,4 +238,4 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
 
 ## 8. Outstanding issues
 
-Upcoming possibility of refactor.
+None.

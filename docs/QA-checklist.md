@@ -60,17 +60,17 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_throw_when_scoring_in_unknown_match`
   - [x] `should_count_every_goal_when_scored_from_many_threads`
   - [x] `should_throw_when_side_is_null`
-- [ ] **11. Refactor pass**: update `README.md`, `AI.md` and `docs/QA-checklist.md`
+- [x] **11. Refactor pass**: update `README.md`, `AI.md` and `docs/QA-checklist.md`
   - [x] `should_start_only_one_match_when_many_threads_start_with_same_team`
 
 ## Definition of Done
 
-- [ ] `./mvnw verify` is green
-- [ ] JaCoCo thresholds from D3 are met
+- [x] `./mvnw verify` is green
+- [x] JaCoCo thresholds from D3 are met
 - [x] The acceptance scenario passes
 - [ ] `README.md` has Assumptions, Reasoning and Trade-offs made; `AI.md` is complete
-- [ ] The fifth operation is in its own `feat` commit
-- [ ] No TODOs remain
+- [x] The fifth operation is in its own `feat` commit
+- [x] No TODOs remain
 
 ## Before submission
 
