@@ -77,6 +77,25 @@ final class InMemoryScoreBoard implements ScoreBoard {
     }
 
     @Override
+    public Match scoreGoal(String home, String away, Side side) {
+        Match wanted = new Match(home, away, 0, 0);
+        if (side == null) {
+            throw new IllegalArgumentException("Side must not be null");
+        }
+        synchronized (lock) {
+            int index = indexOf(wanted);
+            Entry entry = entries.get(index);
+            Match current = entry.match();
+            Match scored = switch (side) {
+                case HOME -> new Match(current.home(), current.away(), current.homeScore() + 1, current.awayScore());
+                case AWAY -> new Match(current.home(), current.away(), current.homeScore(), current.awayScore() + 1);
+            };
+            entries.set(index, entry.withMatch(scored));
+            return scored;
+        }
+    }
+
+    @Override
     public List<Match> getSummary() {
         synchronized (lock) {
             return entries.stream()

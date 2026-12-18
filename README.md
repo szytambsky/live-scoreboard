@@ -3,7 +3,7 @@
 A small Java library that keeps the scores of football matches while they are being played.
 You can start a match, update its score, finish it, and get a sorted summary of the matches in progress.
 
-> **Status:** in progress. You can start a match, update its score, finish it and get the sorted summary, safely from many threads. Not built yet: the fifth operation (O15 is open). Progress: [QA checklist](docs/QA-checklist.md).
+> **Status:** in progress. You can start a match, update its score, add a goal, finish it and get the sorted summary, safely from many threads. Progress: [QA checklist](docs/QA-checklist.md).
 
 ## Build and test
 
@@ -29,8 +29,11 @@ Match updated = board.updateScore("Mexico", "Canada", 0, 5); // sets both scores
 
 List<Match> summary = board.getSummary(); // contains the updated match
 
+Match scored = board.scoreGoal("Mexico", "Canada", Side.HOME); // adds one goal
+// System.out.println(scored); // Mexico 1 – Canada 5
+
 Match finished = board.finishMatch("Mexico", "Canada"); // removes it and returns the final score
-// System.out.println(finished); // Mexico 0 – Canada 5
+// System.out.println(finished); // Mexico 1 – Canada 5
 ```
 
 ## Assumptions
@@ -52,7 +55,7 @@ D-numbers refer to the [plan](docs/plan.md#3-decisions).
 | D16 | `Match` is a record; a score change creates a new object | Immutable, with `equals`/`hashCode` for free | – |
 | D16 | `ScoreBoard` is a sealed interface; `ScoreBoard.inMemory()` creates the board and the implementation is hidden | The implementation can change without breaking callers. No outside implementations, so adding the fifth operation is not a breaking change | Public interface plus public implementation (the interface only mirrors the class); a single class without an interface (extracting one later would break callers) |
 | D21 | Rematches are allowed | A finished match leaves the board; the new one gets a new start number | Forbidding them |
-| D22 | Public API: `ScoreBoard`, `Match`, and in the `exceptions` subpackage `MatchNotFoundException`, `TeamAlreadyPlayingException` | See D16 | – |
+| D22 | Public API: `ScoreBoard`, `Match`, `Side`, and in the `exceptions` subpackage `MatchNotFoundException`, `TeamAlreadyPlayingException` | See D16 | – |
 
 ## Trade-offs made
 
@@ -77,7 +80,16 @@ D-numbers refer to the [plan](docs/plan.md#3-decisions).
 
 ## Additional operation
 
-**TODO:** not chosen yet (O15 is open).
+`scoreGoal(home, away, side)` adds one goal to the home or away team and returns the new `Match` (D24).
+
+```java
+Match scored = board.scoreGoal("Mexico", "Canada", Side.HOME); // Mexico 1 – Canada 5
+```
+
+- **Why:** with only `updateScore`, a client reads the score and then writes it. If two feeds report a goal at once, both read 0-5 and both write 1-5, so one goal is lost. `scoreGoal` reads and writes in one step under the board's lock (D14), so every goal counts.
+- `Side` is a public enum: `HOME`, `AWAY`. A null side throws `IllegalArgumentException`.
+- An unknown match throws `MatchNotFoundException`, like `updateScore` (D13).
+- To take a goal back (VAR), use `updateScore` (D12).
 
 ## More
 

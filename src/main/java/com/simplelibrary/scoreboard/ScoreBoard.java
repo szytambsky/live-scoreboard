@@ -14,5 +14,7 @@ public sealed interface ScoreBoard permits InMemoryScoreBoard {
 
     Match finishMatch(String home, String away);
 
+    Match scoreGoal(String home, String away, Side side);
+
     List<Match> getSummary();
 }

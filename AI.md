@@ -89,6 +89,13 @@
 - **Result:** step 8 ticked; `ConcurrencyTest` (32 threads, `@RepeatedTest(20)`) failed 9 of 20 runs without the lock; one private lock around every operation (D14).
 - **My changes:** made the step 8 commit myself; approved the test design and the lock shape in a prompt drafted with a second Claude (chat); kept the same-team race test (D9) as a suggestion only.
 
+#### 12. Fifth operation: score a goal ([export](docs/ai/session-12-score-goal.md))
+
+- **Goal:** step 10: the fifth operation (O15), in one `feat` commit.
+- **Key prompt:** "scoreGoal reads and writes in one step under the lock (D14)."
+- **Result:** `scoreGoal` and `Side`, 5 tests in `ScoreGoalTest`; without the lock, the thread test failed 20 of 20 runs; D24 added and D2 extended to step 10 in the [plan](docs/plan.md); README section written.
+- **My changes:** chose the operation and its API up front; added the null-side test; wrote the alternatives and their reasons for D24; skipped two suggestions; made the commit myself.
+
 #### Without an export
 
 - **README and AI.md:** one page each, with TODO instead of guesses. I approved the outline first, wrote the reasons for D11, D14 and D16, and replaced synchronised methods with one private lock (D14).

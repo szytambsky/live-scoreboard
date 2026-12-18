@@ -54,7 +54,12 @@ Tracks progress and acceptance checks for `docs/plan.md`.
 - [x] **8. Snapshot immutability**: both tests moved to the end of step 2
 - [x] **9. Concurrency**
   - [x] `should_keep_all_updates_consistent_when_called_from_many_threads`
-- [ ] **10. Fifth operation (placeholder)**: O15 is open, no tests until it is decided
+- [x] **10. Fifth operation: score a goal (D24)**
+  - [x] `should_add_goal_to_home_team_when_home_scores`
+  - [x] `should_add_goal_to_away_team_when_away_scores`
+  - [x] `should_throw_when_scoring_in_unknown_match`
+  - [x] `should_count_every_goal_when_scored_from_many_threads`
+  - [x] `should_throw_when_side_is_null`
 - [ ] **11. Refactor pass**: update `README.md`, `AI.md` and `docs/QA-checklist.md`
 
 ## Definition of Done
