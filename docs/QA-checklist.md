@@ -68,12 +68,12 @@ Tracks progress and acceptance checks for `docs/plan.md`.
 - [x] `./mvnw verify` is green
 - [x] JaCoCo thresholds from D3 are met
 - [x] The acceptance scenario passes
-- [ ] `README.md` has Assumptions, Reasoning and Trade-offs made; `AI.md` is complete
+- [x] `README.md` has Assumptions, Reasoning and Trade-offs made; `AI.md` is complete
 - [x] The fifth operation is in its own `feat` commit
 - [x] No TODOs remain
 
 ## Before submission
 
-- [ ] All Definition of Done items are checked
+- [x] All Definition of Done items are checked
 - [ ] CI is green on `main`
 - [ ] Licence and repository visibility confirmed with the recruiter

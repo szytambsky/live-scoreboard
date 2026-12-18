@@ -96,6 +96,13 @@
 - **Result:** `scoreGoal` and `Side`, 5 tests in `ScoreGoalTest`; without the lock, the thread test failed 20 of 20 runs; D24 added and D2 extended to step 10 in the [plan](docs/plan.md); README section written.
 - **My changes:** chose the operation and its API up front; added the null-side test; wrote the alternatives and their reasons for D24; skipped two suggestions; made the commit myself.
 
+#### 13. Refactor pass ([export](docs/ai/session-13-refactor-pass.md))
+
+- **Goal:** step 11: a last refactor, Javadoc, one more guard test, and the docs closed.
+- **Key prompt:** "Many threads start a match with the same team, and only one succeeds (D9). It's a guard: prove it in a scratch copy."
+- **Result:** `Entry.withGoal(Side)`, Javadoc on the public API, and a same-team race test that failed 2–5 of 20 runs in a scratch copy without the lock. D2 now covers step 11. Four new README assumptions; plan section 8 closed.
+- **My changes:** chose two of the five items parked from steps 9–10; kept D9, D10, D12 and D21 in the README Reasoning table as well; left the README status line for submission; had the Javadoc redone.
+
 #### Without an export
 
 - **README and AI.md:** one page each, with TODO instead of guesses. I approved the outline first, wrote the reasons for D11, D14 and D16, and replaced synchronised methods with one private lock (D14).
@@ -131,3 +138,4 @@ Where I overrode the AI:
 | An already-playing test that checked only the exception type, with padding only on the home side | It also checks which team the exception names, and padding on the away side |
 | Moving the exceptions back to the main package | Kept them in the `exceptions` subpackage (D22) |
 | A finish test with one match, ending in an empty summary | A second match that must stay on the board |
+| Moving the D9, D10, D12 and D21 rows from Reasoning to Assumptions | Kept in both sections |
