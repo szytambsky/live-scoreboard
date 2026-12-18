@@ -13,6 +13,7 @@ final class InMemoryScoreBoard implements ScoreBoard {
         Comparator.comparingInt(Entry::totalScore).reversed()
             .thenComparing(Comparator.comparingLong(Entry::startNumber).reversed());
 
+    private final Object lock = new Object();
     private final List<Entry> entries = new ArrayList<>();
     private long nextStartNumber;
 
@@ -30,9 +31,11 @@ final class InMemoryScoreBoard implements ScoreBoard {
     @Override
     public Match startMatch(String home, String away) {
         Match match = new Match(home, away, 0, 0);
-        requireNotPlaying(match.home());
-        requireNotPlaying(match.away());
-        entries.add(new Entry(match, nextStartNumber++));
+        synchronized (lock) {
+            requireNotPlaying(match.home());
+            requireNotPlaying(match.away());
+            entries.add(new Entry(match, nextStartNumber++));
+        }
         return match;
     }
 
@@ -48,8 +51,10 @@ final class InMemoryScoreBoard implements ScoreBoard {
     @Override
     public Match updateScore(String home, String away, int homeScore, int awayScore) {
         Match updated = new Match(home, away, homeScore, awayScore);
-        int index = indexOf(updated);
-        entries.set(index, entries.get(index).withMatch(updated));
+        synchronized (lock) {
+            int index = indexOf(updated);
+            entries.set(index, entries.get(index).withMatch(updated));
+        }
         return updated;
     }
 
@@ -66,14 +71,18 @@ final class InMemoryScoreBoard implements ScoreBoard {
     @Override
     public Match finishMatch(String home, String away) {
         Match wanted = new Match(home, away, 0, 0);
-        return entries.remove(indexOf(wanted)).match();
+        synchronized (lock) {
+            return entries.remove(indexOf(wanted)).match();
+        }
     }
 
     @Override
     public List<Match> getSummary() {
-        return entries.stream()
-            .sorted(SUMMARY_ORDER)
-            .map(Entry::match)
-            .toList();
+        synchronized (lock) {
+            return entries.stream()
+                .sorted(SUMMARY_ORDER)
+                .map(Entry::match)
+                .toList();
+        }
     }
 }
