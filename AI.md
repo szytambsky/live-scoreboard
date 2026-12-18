@@ -82,6 +82,13 @@
 - **Result:** the sorted summary, 5 tests in `SummaryOrderTest`, two refactors on `Entry`, and the acceptance test named in the [plan](docs/plan.md).
 - **My changes:** decided the total score and the start number stay private up front; when the sort broke an order-dependent update test, I fixed it myself and committed it with test 1; chose two of three refactors.
 
+#### 11. Snapshot check and thread safety ([export](docs/ai/session-11-thread-safety.md))
+
+- **Goal:** steps 8 and 9: confirm the snapshot tests, then make the board thread-safe.
+- **Key prompt:** "Collect each thread's result through Future.get(), so exceptions from threads fail the test."
+- **Result:** step 8 ticked; `ConcurrencyTest` (32 threads, `@RepeatedTest(20)`) failed 9 of 20 runs without the lock; one private lock around every operation (D14).
+- **My changes:** made the step 8 commit myself; approved the test design and the lock shape in a prompt drafted with a second Claude (chat); kept the same-team race test (D9) as a suggestion only.
+
 #### Without an export
 
 - **README and AI.md:** one page each, with TODO instead of guesses. I approved the outline first, wrote the reasons for D11, D14 and D16, and replaced synchronised methods with one private lock (D14).
