@@ -2,6 +2,7 @@ package com.simplelibrary.scoreboard;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.simplelibrary.scoreboard.exceptions.TeamAlreadyPlayingException;
 import org.junit.jupiter.api.RepeatedTest;
 
 import java.util.ArrayList;
@@ -45,6 +46,38 @@ class ConcurrencyTest {
             }
 
             assertThat(board.getSummary()).containsExactlyInAnyOrderElementsOf(expected);
+        }
+    }
+
+    @RepeatedTest(20)
+    void should_start_only_one_match_when_many_threads_start_with_same_team() throws Exception {
+        CountDownLatch start = new CountDownLatch(1);
+        List<Future<Boolean>> results = new ArrayList<>();
+
+        try (ExecutorService executor = Executors.newFixedThreadPool(THREADS)) {
+            for (int i = 0; i < THREADS; i++) {
+                String away = "Away " + i;
+                results.add(executor.submit(() -> {
+                    start.await();
+                    try {
+                        board.startMatch("Spain", away);
+                        return true;
+                    } catch (TeamAlreadyPlayingException e) {
+                        return false;
+                    }
+                }));
+            }
+            start.countDown();
+
+            int started = 0;
+            for (Future<Boolean> result : results) {
+                if (result.get()) {
+                    started++;
+                }
+            }
+
+            assertThat(started).isEqualTo(1);
+            assertThat(board.getSummary()).hasSize(1);
         }
     }
 }

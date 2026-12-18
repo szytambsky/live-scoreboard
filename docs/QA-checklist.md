@@ -61,6 +61,7 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_count_every_goal_when_scored_from_many_threads`
   - [x] `should_throw_when_side_is_null`
 - [ ] **11. Refactor pass**: update `README.md`, `AI.md` and `docs/QA-checklist.md`
+  - [x] `should_start_only_one_match_when_many_threads_start_with_same_team`
 
 ## Definition of Done
 
