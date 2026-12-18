@@ -60,7 +60,7 @@ All entries are Decided (Owner: me).
 | ID | Decision |
 |----|----------|
 | D1 | Java 25 LTS + Maven Wrapper. |
-| D2 | TDD (Red, Green, Refactor). Commit per Green (test + implementation together) and per Refactor; never per Red, so `main` always builds. Trade-off: Red steps are not visible in history, and the history only stays meaningful if squash merges are avoided (see D7). The fifth operation lands as one `feat` commit (tests + implementation together, one Green), on its own branch and pull request; any refactor is a separate commit. One-time exception: the first two tests, `should_return_empty_summary_when_no_match_started` and `should_list_match_at_0_0_when_match_started`, share one commit. After the first test alone, `Match` exists as the summary's element type but no test covers it, so the D3 thresholds fail. Each test still gets its own Red and Green. Exception for steps 3, 4 and 10: a test that guards behaviour which already exists has no Red. A scratch copy first shows that it can fail. In steps 3 and 4 it is committed on its own as `test:`; in step 10 it is part of the one `feat` commit. |
+| D2 | TDD (Red, Green, Refactor). Commit per Green (test + implementation together) and per Refactor; never per Red, so `main` always builds. Trade-off: Red steps are not visible in history, and the history only stays meaningful if squash merges are avoided (see D7). The fifth operation lands as one `feat` commit (tests + implementation together, one Green), on its own branch and pull request; any refactor is a separate commit. One-time exception: the first two tests, `should_return_empty_summary_when_no_match_started` and `should_list_match_at_0_0_when_match_started`, share one commit. After the first test alone, `Match` exists as the summary's element type but no test covers it, so the D3 thresholds fail. Each test still gets its own Red and Green. Exception for steps 3, 4, 10 and 11: a test that guards behaviour which already exists has no Red. A scratch copy first shows that it can fail. In steps 3, 4 and 11 it is committed on its own as `test:`; in step 10 it is part of the one `feat` commit. |
 | D3 | No runtime dependencies; test-only JUnit 6 + AssertJ. JaCoCo coverage: 80% for the entire project, 90% for the core classes `InMemoryScoreBoard` and `Match`. Both thresholds apply to the LINE and the BRANCH counter. |
 | D4 | Start order comes from a monotonic sequence counter, not the clock. Rationale: two starts in the same millisecond would give a random order and unstable tests. Alternative: injectable `Clock`/`Instant`. To be included in "Trade-offs made" in `README.md`. The start number is stored in a private entry inside `InMemoryScoreBoard`, next to the `Match`; it is not part of the public API. Updating the score preserves it. Alternative: a component of `Match`, which would expose it through the accessor, the constructor and `equals`. |
 | D5 | Summary returns an immutable snapshot. Rationale: the caller cannot corrupt the board's state, and later changes do not affect a list already returned. Alternative: a live view or a defensive copy of mutable objects. |
@@ -217,6 +217,7 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
   Any refactor is a separate commit (D2).
 
 **11. Refactor pass**
+- `should_start_only_one_match_when_many_threads_start_with_same_team` (D9, D14): a guard test (D2).
 - Update `README.md`, `AI.md` and `docs/QA-checklist.md`.
 
 ## 6. Definition of Done
@@ -237,4 +238,4 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
 
 ## 8. Outstanding issues
 
-Upcoming possibility of refactor.
+None.
