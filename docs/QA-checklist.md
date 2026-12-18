@@ -75,5 +75,5 @@ Tracks progress and acceptance checks for `docs/plan.md`.
 ## Before submission
 
 - [x] All Definition of Done items are checked
-- [ ] CI is green on `main`
-- [ ] Licence and repository visibility confirmed with the recruiter
+- [x] CI is green on `main`
+- [x] Licence and repository visibility confirmed with the recruiter
