@@ -13,6 +13,25 @@ Requires Java 25 or newer.
 
 CI runs the same command on JDK 25.
 
+## Install
+
+The library is not on Maven Central. Download `live-scoreboard-1.0.0.jar` from the
+[v1.0.0 release](https://github.com/szytambsky/live-scoreboard/releases/tag/v1.0.0) and install it in your local Maven repository:
+
+```bash
+mvn install:install-file -Dfile=live-scoreboard-1.0.0.jar
+```
+
+Then add the dependency:
+
+```xml
+<dependency>
+    <groupId>com.simplelibrary</groupId>
+    <artifactId>live-scoreboard</artifactId>
+    <version>1.0.0</version>
+</dependency>
+```
+
 ## Usage
 
 ```java
