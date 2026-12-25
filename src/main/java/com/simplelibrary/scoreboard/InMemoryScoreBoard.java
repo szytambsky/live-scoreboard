@@ -17,14 +17,14 @@ final class InMemoryScoreBoard implements ScoreBoard {
     private final List<Entry> entries = new ArrayList<>();
     private long nextStartNumber;
 
-    private record Entry(Match match, long startNumber) {
+    private record Entry(MatchKey key, Match match, long startNumber) {
 
         int totalScore() {
             return match.homeScore() + match.awayScore();
         }
 
         Entry withMatch(Match updated) {
-            return new Entry(updated, startNumber);
+            return new Entry(key, updated, startNumber);
         }
 
         Entry withGoal(Side side) {
@@ -37,60 +37,60 @@ final class InMemoryScoreBoard implements ScoreBoard {
 
     @Override
     public Match startMatch(String home, String away) {
+        MatchKey key = MatchKey.of(home, away);
         Match match = new Match(home, away, 0, 0);
         synchronized (lock) {
-            requireNotPlaying(match.home());
-            requireNotPlaying(match.away());
-            entries.add(new Entry(match, nextStartNumber++));
+            requireNotPlaying(key.home());
+            requireNotPlaying(key.away());
+            entries.add(new Entry(key, match, nextStartNumber++));
         }
         return match;
     }
 
-    private void requireNotPlaying(String team) {
+    private void requireNotPlaying(Team team) {
         for (Entry entry : entries) {
-            Match match = entry.match();
-            if (match.home().equals(team) || match.away().equals(team)) {
-                throw new TeamAlreadyPlayingException(team);
+            if (entry.key().involves(team)) {
+                throw new TeamAlreadyPlayingException(team.name());
             }
         }
     }
 
     @Override
     public Match updateScore(String home, String away, int homeScore, int awayScore) {
+        MatchKey key = MatchKey.of(home, away);
         Match updated = new Match(home, away, homeScore, awayScore);
         synchronized (lock) {
-            int index = indexOf(updated);
+            int index = indexOf(key);
             entries.set(index, entries.get(index).withMatch(updated));
         }
         return updated;
     }
 
-    private int indexOf(Match wanted) {
+    private int indexOf(MatchKey key) {
         for (int i = 0; i < entries.size(); i++) {
-            Match match = entries.get(i).match();
-            if (match.home().equals(wanted.home()) && match.away().equals(wanted.away())) {
+            if (entries.get(i).key().equals(key)) {
                 return i;
             }
         }
-        throw new MatchNotFoundException(wanted.home(), wanted.away());
+        throw new MatchNotFoundException(key.home().name(), key.away().name());
     }
 
     @Override
     public Match finishMatch(String home, String away) {
-        Match wanted = new Match(home, away, 0, 0);
+        MatchKey key = MatchKey.of(home, away);
         synchronized (lock) {
-            return entries.remove(indexOf(wanted)).match();
+            return entries.remove(indexOf(key)).match();
         }
     }
 
     @Override
     public Match scoreGoal(String home, String away, Side side) {
-        Match wanted = new Match(home, away, 0, 0);
+        MatchKey key = MatchKey.of(home, away);
         if (side == null) {
             throw new IllegalArgumentException("Side must not be null");
         }
         synchronized (lock) {
-            int index = indexOf(wanted);
+            int index = indexOf(key);
             Entry scored = entries.get(index).withGoal(side);
             entries.set(index, scored);
             return scored.match();

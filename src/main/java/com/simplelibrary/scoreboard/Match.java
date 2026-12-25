@@ -20,11 +20,9 @@ public record Match(String home, String away, int homeScore, int awayScore) {
      *     negative
      */
     public Match {
-        home = new Team(home).name();
-        away = new Team(away).name();
-        if (home.equals(away)) {
-            throw new IllegalArgumentException("A team cannot play against itself");
-        }
+        MatchKey key = MatchKey.of(home, away);
+        home = key.home().name();
+        away = key.away().name();
         if (homeScore < 0 || awayScore < 0) {
             throw new IllegalArgumentException("Scores must not be negative");
         }
