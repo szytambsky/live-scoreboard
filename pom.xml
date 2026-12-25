@@ -177,6 +177,8 @@
                                     <includes>
                                         <include>com.simplelibrary.scoreboard.InMemoryScoreBoard</include>
                                         <include>com.simplelibrary.scoreboard.Match</include>
+                                        <include>com.simplelibrary.scoreboard.MatchKey</include>
+                                        <include>com.simplelibrary.scoreboard.Team</include>
                                     </includes>
                                     <limits>
                                         <limit>

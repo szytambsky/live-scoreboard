@@ -35,21 +35,21 @@ Then add the dependency:
 ## Usage
 
 ```java
-ScoreBoard board = ScoreBoard.inMemory(),
+ScoreBoard board = ScoreBoard.inMemory();
 
-Match started = board.startMatch("Mexico", "Canada"), // starts at 0-0
-// System.out.println(started), // Mexico 0 – Canada 0
+Match started = board.startMatch("Mexico", "Canada"); // starts at 0-0
+// System.out.println(started); // Mexico 0 – Canada 0
 
-Match updated = board.updateScore("Mexico", "Canada", 0, 5), // sets both scores
-// System.out.println(updated), // Mexico 0 – Canada 5
+Match updated = board.updateScore("Mexico", "Canada", 0, 5); // sets both scores
+// System.out.println(updated); // Mexico 0 – Canada 5
 
-List<Match> summary = board.getSummary(), // contains the updated match
+List<Match> summary = board.getSummary(); // contains the updated match
 
-Match scored = board.scoreGoal("Mexico", "Canada", Side.HOME), // adds one goal
-// System.out.println(scored), // Mexico 1 – Canada 5
+Match scored = board.scoreGoal("Mexico", "Canada", Side.HOME); // adds one goal
+// System.out.println(scored); // Mexico 1 – Canada 5
 
-Match finished = board.finishMatch("Mexico", "Canada"), // removes it and returns the final score
-// System.out.println(finished), // Mexico 1 – Canada 5
+Match finished = board.finishMatch("Mexico", "Canada"); // removes it and returns the final score
+// System.out.println(finished); // Mexico 1 – Canada 5
 ```
 
 ## Assumptions

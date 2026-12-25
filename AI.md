@@ -80,6 +80,12 @@
 - **Result:** without the lock, the same-team race test failed 2–5 of 20 runs in a scratch copy.
 - **My changes:** chose two of the five items parked from steps 9–10; kept D9, D10, D12 and D21 in the README Reasoning table as well; left the README status line for submission.
 
+#### 14. Domain refactor: identity and behaviour move into the domain types
+
+- **Key prompt (translated):** "Let's move on to the pure refactor of Team, MatchKey, Match and InMemoryScoreBoard. Keep the visibility package-private."
+- **Result:** the board finds matches by `MatchKey` instead of a made-up 0-0 `Match` (D26); no existing test changed.
+- **My changes:** split the work into four pull requests, with the domain first; kept the new types out of the public API; asked for tests for both of them; put the README example fix in the same pull request.
+
 #### Without an export
 
 - **README and AI.md:** one page each, with TODO instead of guesses. I approved the outline first, wrote the reasons for D11, D14 and D16, and replaced synchronised methods with one private lock (D14).
