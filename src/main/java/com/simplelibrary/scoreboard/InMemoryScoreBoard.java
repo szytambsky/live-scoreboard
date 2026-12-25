@@ -10,7 +10,7 @@ import java.util.List;
 final class InMemoryScoreBoard implements ScoreBoard {
 
     private static final Comparator<Entry> SUMMARY_ORDER =
-        Comparator.comparingInt(Entry::totalScore).reversed()
+        Comparator.comparingInt((Entry entry) -> entry.match().totalScore()).reversed()
             .thenComparing(Comparator.comparingLong(Entry::startNumber).reversed());
 
     private final Object lock = new Object();
@@ -19,19 +19,8 @@ final class InMemoryScoreBoard implements ScoreBoard {
 
     private record Entry(MatchKey key, Match match, long startNumber) {
 
-        int totalScore() {
-            return match.homeScore() + match.awayScore();
-        }
-
         Entry withMatch(Match updated) {
             return new Entry(key, updated, startNumber);
-        }
-
-        Entry withGoal(Side side) {
-            return withMatch(switch (side) {
-                case HOME -> new Match(match.home(), match.away(), match.homeScore() + 1, match.awayScore());
-                case AWAY -> new Match(match.home(), match.away(), match.homeScore(), match.awayScore() + 1);
-            });
         }
     }
 
@@ -91,9 +80,10 @@ final class InMemoryScoreBoard implements ScoreBoard {
         }
         synchronized (lock) {
             int index = indexOf(key);
-            Entry scored = entries.get(index).withGoal(side);
-            entries.set(index, scored);
-            return scored.match();
+            Entry entry = entries.get(index);
+            Match scored = entry.match().withGoal(side);
+            entries.set(index, entry.withMatch(scored));
+            return scored;
         }
     }
 

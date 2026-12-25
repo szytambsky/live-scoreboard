@@ -28,6 +28,17 @@ public record Match(String home, String away, int homeScore, int awayScore) {
         }
     }
 
+    int totalScore() {
+        return homeScore + awayScore;
+    }
+
+    Match withGoal(Side side) {
+        return switch (side) {
+            case HOME -> new Match(home, away, homeScore + 1, awayScore);
+            case AWAY -> new Match(home, away, homeScore, awayScore + 1);
+        };
+    }
+
     /**
      * Formats the match with an en dash, e.g. {@code Uruguay 6 – Italy 6}.
      */
