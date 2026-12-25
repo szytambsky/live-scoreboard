@@ -121,3 +121,4 @@ Where I overrode the AI:
 | Moving the exceptions back to the main package | Kept them in the `exceptions` subpackage (D22) |
 | A finish test with one match, ending in an empty summary | A second match that must stay on the board |
 | Moving the D9, D10, D12 and D21 rows from Reasoning to Assumptions | Kept in both sections |
+| Names shown as typed, compared by a separate key | Each word stays capitalised; only listed acronyms are written in capitals (D11) |

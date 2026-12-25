@@ -14,7 +14,8 @@ public record Match(String home, String away, int homeScore, int awayScore) {
 
     /**
      * Validates the scores and normalises the team names: whitespace is stripped and collapsed, and each word
-     * (after a space or a hyphen) is capitalised, so {@code " spain "} becomes {@code "Spain"}.
+     * (after a space or a hyphen) is capitalised, so {@code " spain "} becomes {@code "Spain"}. The acronyms USA,
+     * UK, UAE, DR, RPA and ZEA stay in capitals, and "and" between two words stays in lower case.
      *
      * @throws IllegalArgumentException if a name is null or blank, both names are the same team, or a score is
      *     negative
