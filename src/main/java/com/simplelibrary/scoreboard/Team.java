@@ -32,6 +32,9 @@ record Team(String name) {
         if (ACRONYMS.contains(upperCase)) {
             return upperCase;
         }
+        if (word.start() > 0 && word.group().equals("and")) {
+            return word.group();
+        }
         return word.group(1).toUpperCase(Locale.ROOT) + word.group(2);
     }
 }

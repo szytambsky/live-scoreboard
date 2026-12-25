@@ -49,4 +49,10 @@ class TeamTest {
     void should_write_only_whole_acronyms_in_capitals_when_team_created(String name, String expected) {
         assertThat(new Team(name).name()).isEqualTo(expected);
     }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"Bosnia and Herzegovina", "BOSNIA AND HERZEGOVINA"})
+    void should_keep_and_in_lower_case_when_it_joins_two_words(String name) {
+        assertThat(new Team(name).name()).isEqualTo("Bosnia and Herzegovina");
+    }
 }
