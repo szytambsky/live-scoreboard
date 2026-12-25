@@ -80,6 +80,12 @@
 - **Result:** without the lock, the same-team race test failed 2–5 of 20 runs in a scratch copy.
 - **My changes:** chose two of the five items parked from steps 9–10; kept D9, D10, D12 and D21 in the README Reasoning table as well; left the README status line for submission.
 
+#### 14. Release: publish the JAR as GitHub Release `v1.0.0` ([export](docs/ai/session-14-release.md))
+
+- **Key prompt:** "Review `release.yml`. Suggest fixes, don't apply without my OK."
+- **Result:** the workflow only releases tags that are on `main` and match the `pom.xml` version; the README install steps were tested in a separate project.
+- **My changes:** set the steps and the version up front; approved three workflow fixes and the wording of D25; kept the merge and the tag for myself.
+
 #### Without an export
 
 - **README and AI.md:** one page each, with TODO instead of guesses. I approved the outline first, wrote the reasons for D11, D14 and D16, and replaced synchronised methods with one private lock (D14).
