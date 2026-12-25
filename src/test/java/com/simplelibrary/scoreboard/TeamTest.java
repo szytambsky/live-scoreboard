@@ -55,4 +55,17 @@ class TeamTest {
     void should_keep_and_in_lower_case_when_it_joins_two_words(String name) {
         assertThat(new Team(name).name()).isEqualTo("Bosnia and Herzegovina");
     }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"South\u00A0Korea", "\u00A0South Korea\u00A0", "South \u00A0 Korea"})
+    void should_treat_non_breaking_space_as_a_space_when_team_created(String name) {
+        assertThat(new Team(name).name()).isEqualTo("South Korea");
+    }
+
+    @Test
+    void should_throw_illegal_argument_when_name_is_only_non_breaking_spaces() {
+        assertThatIllegalArgumentException()
+            .isThrownBy(() -> new Team("\u00A0\u00A0"))
+            .withMessage("Team names must not be blank");
+    }
 }

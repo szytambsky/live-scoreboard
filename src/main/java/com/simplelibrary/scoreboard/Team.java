@@ -15,15 +15,15 @@ record Team(String name) {
         if (name == null) {
             throw new IllegalArgumentException("Team names must not be null");
         }
-        if (name.isBlank()) {
+        name = name.replaceAll("(?U)\\s+", " ").strip();
+        if (name.isEmpty()) {
             throw new IllegalArgumentException("Team names must not be blank");
         }
-        name = normalise(name);
+        name = capitaliseWords(name);
     }
 
-    private static String normalise(String name) {
-        String lowerCase = name.strip().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
-        return WORD.matcher(lowerCase)
+    private static String capitaliseWords(String name) {
+        return WORD.matcher(name.toLowerCase(Locale.ROOT))
             .replaceAll(word -> Matcher.quoteReplacement(capitalise(word)));
     }
 

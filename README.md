@@ -82,7 +82,7 @@ D-numbers refer to the [plan](docs/plan.md#3-decisions).
   - Cost: no start time is stored.
   - Rejected: an injectable `Clock`.
   - The start number stays inside the board and survives score updates. Rejected: a component of `Match`, which would expose it through the accessor, the constructor and `equals`.
-- **Names are normalised (D11).** `"spain"`, `"SPAIN"` and `" Spain "` are the same team, always stored and shown as `"Spain"`. Each word is capitalised, also after a hyphen: `"Guinea-Bissau"`. Extra spaces inside a name become one: `"South  Korea"` is `"South Korea"`.
+- **Names are normalised (D11).** `"spain"`, `"SPAIN"` and `" Spain "` are the same team, always stored and shown as `"Spain"`. Each word is capitalised, also after a hyphen: `"Guinea-Bissau"`. Extra spaces inside a name become one: `"South  Korea"` is `"South Korea"`. A non-breaking space counts as a space.
   - Null or blank names, or the same team on both sides, throw `IllegalArgumentException`.
   - `"and"` between two words stays in lower case: `"Bosnia and Herzegovina"`.
   - Acronyms from a fixed list stay in capitals: `USA`, `UK`, `UAE`, `DR`, `RPA`, `ZEA`, so `"DR Congo"` is kept.
