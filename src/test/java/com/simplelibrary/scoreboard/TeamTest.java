@@ -35,4 +35,18 @@ class TeamTest {
             .isThrownBy(() -> new Team(blank))
             .withMessage("Team names must not be blank");
     }
+
+    @ParameterizedTest
+    @CsvSource({
+        "usa, USA",
+        "Uk, UK",
+        "RPA, RPA",
+        "zea, ZEA",
+        "uae, UAE",
+        "DR Congo, DR Congo",
+        "ukraine, Ukraine"
+    })
+    void should_write_only_whole_acronyms_in_capitals_when_team_created(String name, String expected) {
+        assertThat(new Team(name).name()).isEqualTo(expected);
+    }
 }
