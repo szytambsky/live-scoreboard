@@ -4,7 +4,7 @@ This file records what the brief requires, what has been decided and what is sti
 Progress is tracked in `docs/QA-checklist.md`.
 
 Status labels:
-- **Decided (Owner: me)**: D1–D24 and the test naming convention.
+- **Decided (Owner: me)**: D1–D25 and the test naming convention.
 - **Proposed by Agent AI**: currently none.
 - **Open**: none.
 
@@ -83,6 +83,7 @@ All entries are Decided (Owner: me).
 | D22 (from O17) | Package `com.simplelibrary.scoreboard`, with the exceptions in `com.simplelibrary.scoreboard.exceptions`. Public API: `ScoreBoard`, `Match`, `Side`, `MatchNotFoundException`, `TeamAlreadyPlayingException`. Package-private: `InMemoryScoreBoard` (D16). |
 | D23 (from O9) | Classpath only, no `module-info`; revisit if the library grows. |
 | D24 (from O15) | Fifth operation: `Match scoreGoal(String home, String away, Side side)` adds one goal to one side of a match in progress and returns its snapshot. `Side` is a public top-level enum: `HOME`, `AWAY`. Rationale: with only `updateScore`, a client must read the score and then write it, so two feeds reporting a goal at once lose one goal. `scoreGoal` reads and writes in one step under the lock (D14). A null side throws `IllegalArgumentException("Side must not be null")`, checked before the lock, like the name checks (D11). An unknown match throws `MatchNotFoundException` (D13). Alternatives: `updateScore` only, where clients read then write, so two feeds lose a goal; `findMatchOf(team)`, which is read-only and adds no new behaviour; `getFinishedMatches()`, which needs new state to keep, and rematches (D21) make the history harder; `cancelMatch()`, which is almost the same as `finishMatch`. |
+| D25 | The library is distributed as a plain JAR (D20) attached to a GitHub Release. Pushing a `v*` tag runs `.github/workflows/release.yml`, which checks that the tag is on `main` and matches the `pom.xml` version, runs `verify`, then creates the release. Tags are pushed by hand, after the pull request is merged (D7). Rationale: anyone can download the JAR without an account or token, and it needs no extra infrastructure. Cost: users install the JAR into their local Maven repository by hand. Alternatives: Maven Central, which needs a verified namespace, signing, and sources and Javadoc jars (against D20); GitHub Packages, where even public Maven packages need a token to download. |
 | — | Test naming convention: `should_X_when_Y`. |
 
 API shape (D4, D11, D16, D22):
