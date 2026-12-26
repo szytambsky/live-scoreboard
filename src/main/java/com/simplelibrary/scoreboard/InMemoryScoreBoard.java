@@ -3,6 +3,7 @@ package com.simplelibrary.scoreboard;
 import com.simplelibrary.scoreboard.exceptions.MatchNotFoundException;
 import com.simplelibrary.scoreboard.exceptions.TeamAlreadyPlayingException;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -94,11 +95,13 @@ final class InMemoryScoreBoard implements ScoreBoard {
 
     @Override
     public List<Match> getSummary() {
+        List<Entry> snapshot;
         synchronized (lock) {
-            return matches.values().stream()
-                .sorted(SUMMARY_ORDER)
-                .map(Entry::match)
-                .toList();
+            snapshot = new ArrayList<>(matches.values());
         }
+        return snapshot.stream()
+            .sorted(SUMMARY_ORDER)
+            .map(Entry::match)
+            .toList();
     }
 }
