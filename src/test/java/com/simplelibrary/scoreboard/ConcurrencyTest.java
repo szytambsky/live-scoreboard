@@ -2,6 +2,7 @@ package com.simplelibrary.scoreboard;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.simplelibrary.scoreboard.exceptions.MatchNotFoundException;
 import com.simplelibrary.scoreboard.exceptions.TeamAlreadyPlayingException;
 import org.junit.jupiter.api.RepeatedTest;
 
@@ -142,5 +143,41 @@ class ConcurrencyTest {
         assertThat(summary).isSortedAccordingTo(
             Comparator.comparingInt((Match match) -> match.homeScore() + match.awayScore()).reversed());
         assertThat(summary).extracting(Match::home).doesNotHaveDuplicates();
+    }
+
+    @RepeatedTest(20)
+    void should_finish_match_only_once_when_many_threads_finish_it() throws Exception {
+        try (ExecutorService executor = Executors.newFixedThreadPool(THREADS)) {
+            for (int round = 0; round < ROUNDS; round++) {
+                board.startMatch("Mexico", "Canada");
+                Match played = board.updateScore("Mexico", "Canada", 0, 5);
+                Match other = board.startMatch("Spain", "Brazil");
+                CountDownLatch start = new CountDownLatch(1);
+                List<Future<Match>> results = new ArrayList<>();
+
+                for (int i = 0; i < THREADS; i++) {
+                    results.add(executor.submit(() -> {
+                        start.await();
+                        try {
+                            return board.finishMatch("Mexico", "Canada");
+                        } catch (MatchNotFoundException _) {
+                            return null;
+                        }
+                    }));
+                }
+                start.countDown();
+
+                List<Match> finished = new ArrayList<>();
+                for (Future<Match> result : results) {
+                    if (result.get() != null) {
+                        finished.add(result.get());
+                    }
+                }
+
+                assertThat(finished).containsExactly(played);
+                assertThat(board.getSummary()).containsExactly(other);
+                board.finishMatch("Spain", "Brazil");
+            }
+        }
     }
 }
