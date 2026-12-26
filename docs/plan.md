@@ -61,7 +61,7 @@ All entries are Decided (Owner: me).
 |----|----------|
 | D1 | Java 25 LTS + Maven Wrapper. |
 | D2 | TDD (Red, Green, Refactor). Commit per Green (test + implementation together) and per Refactor; never per Red, so `main` always builds. Trade-off: Red steps are not visible in history, and the history only stays meaningful if squash merges are avoided (see D7). The fifth operation lands as one `feat` commit (tests + implementation together, one Green), on its own branch and pull request; any refactor is a separate commit. One-time exception: the first two tests, `should_return_empty_summary_when_no_match_started` and `should_list_match_at_0_0_when_match_started`, share one commit. After the first test alone, `Match` exists as the summary's element type but no test covers it, so the D3 thresholds fail. Each test still gets its own Red and Green. Exception for steps 3, 4, 10 and 11, and for the concurrency and multiple-match tests added after v1.0.0: a test that guards behaviour which already exists has no Red. A scratch copy first shows that it can fail. In steps 3, 4 and 11, and after v1.0.0, it is committed on its own as `test:`; in step 10 it is part of the one `feat` commit. |
-| D3 | No runtime dependencies; test-only JUnit 6 + AssertJ. JaCoCo coverage: 80% for the entire project, 90% for the core classes `InMemoryScoreBoard` and `Match`. Both thresholds apply to the LINE and the BRANCH counter. |
+| D3 | No runtime dependencies; test-only JUnit 6 + AssertJ. JaCoCo coverage: 80% for the entire project, 90% for the core classes `InMemoryScoreBoard`, `Match`, `MatchKey` and `Team` (D26). Both thresholds apply to the LINE and the BRANCH counter. |
 | D4 | Start order comes from a monotonic sequence counter, not the clock. Rationale: two starts in the same millisecond would give a random order and unstable tests. Alternative: injectable `Clock`/`Instant`. To be included in "Trade-offs made" in `README.md`. The start number is stored in a private entry inside `InMemoryScoreBoard`, next to the `Match`; it is not part of the public API. Updating the score preserves it. Alternative: a component of `Match`, which would expose it through the accessor, the constructor and `equals`. |
 | D5 | Summary returns an immutable snapshot. Rationale: the caller cannot corrupt the board's state, and later changes do not affect a list already returned. Alternative: a live view or a defensive copy of mutable objects. |
 | D6 | Test stack: JUnit 6 + AssertJ, run by Maven Surefire. |
@@ -221,6 +221,23 @@ JUnit 6 + AssertJ. Each slice is Red, Green (commit), Refactor (commit), as set 
 **11. Refactor pass**
 - `should_start_only_one_match_when_many_threads_start_with_same_team` (D9, D14): a guard test (D2).
 - Update `README.md`, `AI.md` and `docs/QA-checklist.md`.
+
+**12. After v1.0.0: domain types, team names and concurrency**
+- `should_normalise_name_when_team_created` (D11)
+- `should_throw_illegal_argument_when_name_is_null` (D11)
+- `should_throw_illegal_argument_when_name_is_blank` (D11)
+- `should_identify_teams_by_normalised_name_when_created_from_names` (D10, D11, D26)
+- `should_throw_illegal_argument_when_both_teams_are_the_same` (D11, D26)
+- `should_involve_only_its_own_teams_when_asked` (D9, D26)
+- `should_write_only_whole_acronyms_in_capitals_when_team_created` (D11)
+- `should_keep_and_in_lower_case_when_it_joins_two_words` (D11)
+- `should_treat_non_breaking_space_as_a_space_when_team_created` (D11)
+- `should_throw_illegal_argument_when_name_is_only_non_breaking_spaces` (D11)
+- `should_return_consistent_summaries_when_matches_start_change_and_finish` (D5, D14)
+- `should_finish_match_only_once_when_many_threads_finish_it` (D13, D14)
+- `should_not_bring_match_back_when_it_is_updated_while_finishing` (D13, D14)
+- `should_keep_summary_correct_after_every_step_when_matches_run_at_the_same_time` (D4, D12, D21)
+- The last four are guard tests (D2).
 
 ## 6. Definition of Done
 
