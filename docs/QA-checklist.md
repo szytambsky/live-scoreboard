@@ -62,6 +62,21 @@ Tracks progress and acceptance checks for `docs/plan.md`.
   - [x] `should_throw_when_side_is_null`
 - [x] **11. Refactor pass**: update `README.md`, `AI.md` and `docs/QA-checklist.md`
   - [x] `should_start_only_one_match_when_many_threads_start_with_same_team`
+- [x] **12. After v1.0.0: domain types, team names and concurrency**
+  - [x] `should_normalise_name_when_team_created`
+  - [x] `should_throw_illegal_argument_when_name_is_null`
+  - [x] `should_throw_illegal_argument_when_name_is_blank`
+  - [x] `should_identify_teams_by_normalised_name_when_created_from_names`
+  - [x] `should_throw_illegal_argument_when_both_teams_are_the_same`
+  - [x] `should_involve_only_its_own_teams_when_asked`
+  - [x] `should_write_only_whole_acronyms_in_capitals_when_team_created`
+  - [x] `should_keep_and_in_lower_case_when_it_joins_two_words`
+  - [x] `should_treat_non_breaking_space_as_a_space_when_team_created`
+  - [x] `should_throw_illegal_argument_when_name_is_only_non_breaking_spaces`
+  - [x] `should_return_consistent_summaries_when_matches_start_change_and_finish`
+  - [x] `should_finish_match_only_once_when_many_threads_finish_it`
+  - [x] `should_not_bring_match_back_when_it_is_updated_while_finishing`
+  - [x] `should_keep_summary_correct_after_every_step_when_matches_run_at_the_same_time`
 
 ## Definition of Done
 
