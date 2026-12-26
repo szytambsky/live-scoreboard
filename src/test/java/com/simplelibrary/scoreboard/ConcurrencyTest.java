@@ -20,6 +20,7 @@ class ConcurrencyTest {
     private static final int UPDATES_PER_THREAD = 100;
     private static final int READERS = 4;
     private static final int ROUNDS = 20;
+    private static final int FINISHES = 100;
 
     private final ScoreBoard board = ScoreBoard.inMemory();
 
@@ -178,6 +179,41 @@ class ConcurrencyTest {
                 assertThat(board.getSummary()).containsExactly(other);
                 board.finishMatch("Spain", "Brazil");
             }
+        }
+    }
+
+    @RepeatedTest(20)
+    void should_not_bring_match_back_when_it_is_updated_while_finishing() throws Exception {
+        try (ExecutorService executor = Executors.newSingleThreadExecutor()) {
+            for (int i = 0; i < FINISHES; i++) {
+                Match started = board.startMatch("Mexico", "Canada");
+                Match other = board.startMatch("Spain", "Brazil");
+                CountDownLatch updating = new CountDownLatch(1);
+                Future<Match> finished = executor.submit(() -> {
+                    updating.await();
+                    return board.finishMatch("Mexico", "Canada");
+                });
+
+                updating.countDown();
+                Match lastUpdate = updateUntilFinished(started, finished);
+
+                assertThat(finished.get()).isEqualTo(lastUpdate);
+                assertThat(board.getSummary()).containsExactly(other);
+                board.finishMatch("Spain", "Brazil");
+            }
+        }
+    }
+
+    private Match updateUntilFinished(Match started, Future<Match> finished) {
+        Match last = started;
+        try {
+            for (int score = 1; ; score++) {
+                boolean alreadyFinished = finished.isDone();
+                last = board.updateScore(started.home(), started.away(), score, score);
+                assertThat(alreadyFinished).as("updated after it was finished").isFalse();
+            }
+        } catch (MatchNotFoundException _) {
+            return last;
         }
     }
 }
