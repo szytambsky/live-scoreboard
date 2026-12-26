@@ -5,8 +5,10 @@ import com.simplelibrary.scoreboard.exceptions.TeamAlreadyPlayingException;
 
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 final class InMemoryScoreBoard implements ScoreBoard {
 
@@ -16,6 +18,7 @@ final class InMemoryScoreBoard implements ScoreBoard {
 
     private final Object lock = new Object();
     private final Map<MatchKey, Entry> matches = new HashMap<>();
+    private final Set<Team> playingTeams = new HashSet<>();
     private long nextStartNumber;
 
     private record Entry(Match match, long startNumber) {
@@ -33,15 +36,15 @@ final class InMemoryScoreBoard implements ScoreBoard {
             requireNotPlaying(key.home());
             requireNotPlaying(key.away());
             matches.put(key, new Entry(match, nextStartNumber++));
+            playingTeams.add(key.home());
+            playingTeams.add(key.away());
         }
         return match;
     }
 
     private void requireNotPlaying(Team team) {
-        for (MatchKey key : matches.keySet()) {
-            if (key.involves(team)) {
-                throw new TeamAlreadyPlayingException(team.name());
-            }
+        if (playingTeams.contains(team)) {
+            throw new TeamAlreadyPlayingException(team.name());
         }
     }
 
@@ -69,6 +72,8 @@ final class InMemoryScoreBoard implements ScoreBoard {
         synchronized (lock) {
             Match finished = find(key).match();
             matches.remove(key);
+            playingTeams.remove(key.home());
+            playingTeams.remove(key.away());
             return finished;
         }
     }
