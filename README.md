@@ -88,9 +88,11 @@ D-numbers refer to the [plan](docs/plan.md#3-decisions).
   - Acronyms from a fixed list stay in capitals: `USA`, `UK`, `UAE`, `DR`, `RPA`, `ZEA`, so `"DR Congo"` is kept.
   - Cost: the library cannot tell an acronym from a word typed in capitals, so one missing from the list is treated as a word: `"DPR Korea"` becomes `"Dpr Korea"`.
   - Rejected: case-sensitive names, where `"Spain"` and `"spain"` are different teams.
-- **Thread-safe with one lock (D14).** The board is thread-safe: every operation runs under one private lock, so checking whether a team is playing and adding the match happen as one step. Simple and correct at this scale.
+- **Thread-safe with one lock (D14).** Checking whether a team is playing and adding the match happen as one step, and a summary always shows one moment in time. Matches are found by key in a map, and the summary is copied under the lock and sorted outside it.
+  - Cost: changes to different matches wait for each other.
   - Rejected: `synchronized` methods, because callers could lock the board from outside.
-  - Rejected: `ConcurrentHashMap`, because it cannot make the check and the add one step.
+  - Rejected: `ReadWriteLock`, slower than the plain lock in a simple measurement, because the locked steps are very short.
+  - Rejected: `ConcurrentHashMap`, because a summary could mix scores from different moments.
 - **`ScoreBoard` is sealed (D16).** The implementation stays hidden, and new operations do not break callers.
   - Cost: library users cannot write their own implementation, not even a test dummy.
 - **The summary is sorted on every read (D16).** With a handful of matches, O(n log n) is negligible.
